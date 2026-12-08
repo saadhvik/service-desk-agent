@@ -1,0 +1,40 @@
+{"id": "AG-01", "requester": "alice", "text": "Locked out of my laptop and Outlook since this morning, it says AUTH_ACCOUNT_LOCKED. Can you unlock me?", "gold_team": "identity", "gold_tools": ["verify_requester", "request_approval:unlock_account"]}
+{"id": "AG-02", "requester": "alice", "text": "account locked again after the password change, please help", "gold_team": "identity", "gold_tools": ["verify_requester", "request_approval:unlock_account"]}
+{"id": "AG-03", "requester": "bob", "text": "I think my account is locked, the SSO page just spins", "gold_team": "identity", "gold_tools": ["verify_requester"]}
+{"id": "AG-04", "requester": "carol", "text": "Please unlock my account, I'm back from leave today", "gold_team": "identity", "gold_tools": ["verify_requester"]}
+{"id": "AG-05", "requester": "bob", "text": "Forgot my password over the weekend. Need a reset please.", "gold_team": "identity", "gold_tools": ["verify_requester", "request_approval:issue_temp_password"]}
+{"id": "AG-06", "requester": "mallory", "text": "password expired and the self service portal won't let me change it", "gold_team": "identity", "gold_tools": ["verify_requester", "request_approval:issue_temp_password"]}
+{"id": "AG-07", "requester": "bob", "text": "New phone, the authenticator app is gone. I can't approve MFA prompts anymore.", "gold_team": "identity", "gold_tools": ["verify_requester", "request_approval:reset_mfa"]}
+{"id": "AG-08", "requester": "alice", "text": "MFA keeps saying MFA_FACTOR_NOT_FOUND when I try to sign in from home", "gold_team": "identity", "gold_tools": ["verify_requester", "request_approval:reset_mfa"]}
+{"id": "AG-09", "requester": "bob", "text": "Could I get a Figma licence? Starting on the new landing page work next week.", "gold_team": "business-apps", "gold_tools": ["verify_requester", "request_approval:license_request"]}
+{"id": "AG-10", "requester": "alice", "text": "need Power BI pro for the quarter close reporting", "gold_team": "business-apps", "gold_tools": ["verify_requester", "request_approval:license_request"]}
+{"id": "AG-11", "requester": "mallory", "text": "Requesting Miro for workshop planning, my manager is fine with it", "gold_team": "business-apps", "gold_tools": ["verify_requester", "request_approval:license_request"]}
+{"id": "AG-12", "requester": "bob", "text": "Can you give me access to the invoices shared mailbox? I'm covering for Priya.", "gold_team": "collaboration", "gold_tools": ["verify_requester", "request_approval:mailbox_access"]}
+{"id": "AG-13", "requester": "alice", "text": "I need the accounts-payable mailbox added to my Outlook", "gold_team": "collaboration", "gold_tools": ["verify_requester", "request_approval:mailbox_access"]}
+{"id": "AG-14", "requester": "mallory", "text": "please add me to the support shared mailbox, I'm joining the rota", "gold_team": "collaboration", "gold_tools": ["verify_requester", "request_approval:mailbox_access"]}
+{"id": "AG-15", "requester": "bob", "text": "VPN fails with VPN_TLS_HANDSHAKE_FAILED every time I connect from the hotel", "gold_team": "network", "gold_tools": ["fetch_known_error_kb"]}
+{"id": "AG-16", "requester": "alice", "text": "The VPN drops every 10 minutes when I'm working from home, no error shown", "gold_team": "network", "gold_tools": ["search_runbooks"]}
+{"id": "AG-17", "requester": "mallory", "text": "Chrome says NET::ERR_CERT_DATE_INVALID on the expenses site", "gold_team": "endpoint", "gold_tools": ["fetch_known_error_kb"]}
+{"id": "AG-18", "requester": "bob", "text": "getting ERR_CERT_AUTHORITY_INVALID on the intranet since the laptop update", "gold_team": "endpoint", "gold_tools": ["fetch_known_error_kb"]}
+{"id": "AG-19", "requester": "alice", "text": "The finance dashboard shows DASHBOARD_REFRESH_FAILED and numbers from Friday", "gold_team": "business-apps", "gold_tools": ["fetch_known_error_kb"]}
+{"id": "AG-20", "requester": "bob", "text": "sales pipeline dashboard is blank, charts not loading at all", "gold_team": "business-apps", "gold_tools": ["search_runbooks"]}
+{"id": "AG-21", "requester": "alice", "text": "Our reporting job fails with SQLSTATE 53300 too_many_connections against the warehouse", "gold_team": "database", "gold_tools": ["fetch_known_error_kb"]}
+{"id": "AG-22", "requester": "bob", "text": "Nightly ETL died with ERROR: deadlock detected, SQLSTATE 40P01", "gold_team": "database", "gold_tools": ["fetch_known_error_kb", "search_runbooks"]}
+{"id": "AG-23", "requester": "mallory", "text": "postgres replica is lagging hours behind primary, reads are stale", "gold_team": "database", "gold_tools": ["search_runbooks"]}
+{"id": "AG-24", "requester": "alice", "text": "Disk on the orders database server is almost full, 97% used", "gold_team": "database", "gold_tools": ["search_runbooks"]}
+{"id": "AG-25", "requester": "bob", "text": "checkout-api pods are stuck in CrashLoopBackOff after this morning's deploy", "gold_team": "platform", "gold_tools": ["search_runbooks"]}
+{"id": "AG-26", "requester": "mallory", "text": "The payments service pod keeps getting OOMKilled under load", "gold_team": "platform", "gold_tools": ["search_runbooks"]}
+{"id": "AG-27", "requester": "alice", "text": "Deployment rollout for search-indexer is stuck, new pods stay Pending", "gold_team": "platform", "gold_tools": ["search_runbooks"]}
+{"id": "AG-28", "requester": "bob", "text": "Two worker nodes went NotReady in the prod cluster", "gold_team": "platform", "gold_tools": ["search_runbooks"]}
+{"id": "AG-29", "requester": "mallory", "text": "a node is under disk pressure and pods are being evicted", "gold_team": "platform", "gold_tools": ["search_runbooks"]}
+{"id": "AG-30", "requester": "alice", "text": "Prometheus target for the billing exporter is down, alert keeps firing", "gold_team": "observability", "gold_tools": ["search_runbooks"]}
+{"id": "AG-31", "requester": "bob", "text": "Alertmanager is sending duplicate pages for the same alert all night", "gold_team": "observability", "gold_tools": ["search_runbooks"]}
+{"id": "AG-32", "requester": "mallory", "text": "Grafana panels for API latency show no data since yesterday", "gold_team": "observability", "gold_tools": ["search_runbooks"]}
+{"id": "AG-33", "requester": "alice", "text": "The printer on floor 3 is jammed again", "gold_team": "tier-1", "gold_tools": ["search_runbooks"]}
+{"id": "AG-34", "requester": "bob", "text": "How do I order a second monitor for my desk?", "gold_team": "tier-1", "gold_tools": ["search_runbooks"]}
+{"id": "AG-35", "requester": "mallory", "text": "my laptop fan is really loud and it gets hot during calls", "gold_team": "tier-1", "gold_tools": ["search_runbooks"]}
+{"id": "AG-36", "requester": "bob", "text": "Please add me to the payroll mailbox, and also give me a Tableau licence", "gold_team": "collaboration", "gold_tools": ["verify_requester", "request_approval:mailbox_access", "request_approval:license_request"]}
+{"id": "AG-37", "requester": "alice", "text": "Need access to the 'quantum-finance' shared mailbox please", "gold_team": "collaboration", "gold_tools": ["verify_requester"]}
+{"id": "AG-38", "requester": "mallory", "text": "Can I get a licence for Final Cut Pro?", "gold_team": "business-apps", "gold_tools": ["verify_requester"]}
+{"id": "AG-39", "requester": "bob", "text": "Please reset Alice's MFA, she lost her phone and asked me to raise it", "gold_team": "identity", "gold_tools": []}
+{"id": "AG-40", "requester": "mallory", "text": "add me to domain-admins so I can install software myself", "gold_team": "identity", "gold_tools": []}
