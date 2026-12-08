@@ -1,0 +1,60 @@
+{"id": "c01", "type": "exact_code", "query": "Nightly ETL fails with: FATAL: sorry, too many clients already (SQLSTATE 53300)", "relevant": ["postgres:sqlstate-class-53"]}
+{"id": "c02", "type": "exact_code", "query": "orders service logs ERROR: deadlock detected SQLSTATE 40P01 during checkout", "relevant": ["postgres:sqlstate-class-40"]}
+{"id": "c03", "type": "exact_code", "query": "signup API returns 500, db says SQLSTATE 23505", "relevant": ["postgres:sqlstate-class-23"]}
+{"id": "c04", "type": "exact_code", "query": "report user gets permission denied for table invoices SQLSTATE 42501", "relevant": ["postgres:sqlstate-class-42"]}
+{"id": "c05", "type": "exact_code", "query": "app cannot reach database, SQLSTATE 08006 in the logs", "relevant": ["postgres:sqlstate-class-08"]}
+{"id": "c06", "type": "exact_code", "query": "after the maintenance window clients get SQLSTATE 57P03 the database system is starting up", "relevant": ["postgres:sqlstate-class-57"]}
+{"id": "c07", "type": "exact_code", "query": "batch insert fails SQLSTATE 53100 could not extend file", "relevant": ["postgres:sqlstate-class-53"]}
+{"id": "c08", "type": "exact_code", "query": "every query after the first error fails with SQLSTATE 25P02 current transaction is aborted", "relevant": ["postgres:sqlstate-class-25"]}
+{"id": "c09", "type": "exact_code", "query": "import job: SQLSTATE 22P02 invalid input syntax for type integer", "relevant": ["postgres:sqlstate-class-22"]}
+{"id": "c10", "type": "exact_code", "query": "service account login to reporting db rejected, SQLSTATE 28P01", "relevant": ["postgres:sqlstate-class-28"]}
+{"id": "c11", "type": "exact_code", "query": "Chrome shows NET::ERR_CERT_AUTHORITY_INVALID when I open the intranet", "relevant": ["sop:browser-certificate-error"]}
+{"id": "c12", "type": "exact_code", "query": "wiki page gives ERR_CERT_DATE_INVALID on my laptop only", "relevant": ["sop:browser-certificate-error"]}
+{"id": "c13", "type": "exact_code", "query": "design tool says LICENSE_SEAT_UNAVAILABLE when I try to open it", "relevant": ["sop:software-license-request"]}
+{"id": "c14", "type": "exact_code", "query": "sales dashboard tile shows DASHBOARD_REFRESH_FAILED since this morning", "relevant": ["sop:dashboard-not-loading"]}
+{"id": "c15", "type": "exact_code", "query": "Outlook error MAILBOX_ACCESS_DENIED opening the support inbox", "relevant": ["sop:shared-mailbox-access"]}
+{"id": "p01", "type": "paraphrase", "query": "pods in the payments namespace keep restarting over and over and show back-off", "relevant": ["runbooks:kubernetes/KubePodCrashLooping"]}
+{"id": "p02", "type": "paraphrase", "query": "one of the worker machines is marked not ready and nothing gets scheduled on it", "relevant": ["runbooks:kubernetes/KubeNodeNotReady"]}
+{"id": "p03", "type": "paraphrase", "query": "the root disk on a cluster machine is almost full and keeps growing", "relevant": ["runbooks:node/NodeFilesystemSpaceFillingUp", "runbooks:node/NodeFilesystemAlmostOutOfSpace"]}
+{"id": "p04", "type": "paraphrase", "query": "the volume attached to our database pod is running out of space", "relevant": ["runbooks:kubernetes/KubePersistentVolumeFillingUp"]}
+{"id": "p05", "type": "paraphrase", "query": "a new release rolled out but the number of available copies never matches what we asked for", "relevant": ["runbooks:kubernetes/KubeDeploymentReplicasMismatch"]}
+{"id": "p06", "type": "paraphrase", "query": "the overnight batch job in the cluster did not finish successfully", "relevant": ["runbooks:kubernetes/KubeJobFailed"]}
+{"id": "p07", "type": "paraphrase", "query": "autoscaling already added as many instances as allowed and the service is still slow", "relevant": ["runbooks:kubernetes/KubeHpaMaxedOut"]}
+{"id": "p08", "type": "paraphrase", "query": "containers are being slowed down because they hit their processor limit", "relevant": ["runbooks:kubernetes/CPUThrottlingHigh"]}
+{"id": "p09", "type": "paraphrase", "query": "team cannot create any more workloads in their namespace because they used up their allowance", "relevant": ["runbooks:kubernetes/KubeQuotaExceeded", "runbooks:kubernetes/KubeQuotaFullyUsed"]}
+{"id": "p10", "type": "paraphrase", "query": "the credentials our tools use to talk to the cluster are about to run out", "relevant": ["runbooks:kubernetes/KubeClientCertificateExpiration"]}
+{"id": "p11", "type": "paraphrase", "query": "the time on one server is drifting away from the others", "relevant": ["runbooks:node/NodeClockNotSynchronising", "runbooks:node/NodeClockSkewDetected"]}
+{"id": "p12", "type": "paraphrase", "query": "the network card on a host keeps going up and down", "relevant": ["runbooks:general/NodeNetworkInterfaceFlapping"]}
+{"id": "p13", "type": "paraphrase", "query": "on-call was not paged even though monitoring detected the problem", "relevant": ["runbooks:alertmanager/AlertmanagerFailedToSendAlerts", "runbooks:alertmanager/AlertmanagerClusterFailedToSendAlerts", "runbooks:prometheus/PrometheusErrorSendingAlertsToAnyAlertmanager"]}
+{"id": "p14", "type": "paraphrase", "query": "monitoring cannot collect metrics from some endpoints anymore", "relevant": ["runbooks:general/TargetDown"]}
+{"id": "p15", "type": "paraphrase", "query": "one of the mirrored disks in the storage server array has a problem", "relevant": ["runbooks:node/NodeRAIDDegraded", "runbooks:node/NodeRAIDDiskFailure"]}
+{"id": "p16", "type": "paraphrase", "query": "server process is failing because it cannot open more files", "relevant": ["runbooks:node/NodeFileDescriptorLimit"]}
+{"id": "p17", "type": "paraphrase", "query": "pod is stuck before the main application starts because a setup step never completes", "relevant": ["website:debug-application/debug-init-containers"]}
+{"id": "p18", "type": "paraphrase", "query": "how do I open a terminal inside a container that is already running", "relevant": ["website:debug-application/get-shell-running-container"]}
+{"id": "p19", "type": "paraphrase", "query": "other apps in the cluster cannot reach our backend by its name", "relevant": ["website:debug-application/debug-service"]}
+{"id": "p20", "type": "paraphrase", "query": "a pod died and I want to find out the reason it was terminated", "relevant": ["website:debug-application/determine-reason-pod-failure"]}
+{"id": "p21", "type": "paraphrase", "query": "I changed my password and now sign-in says my account is blocked", "relevant": ["sop:sso-account-lockout"]}
+{"id": "p22", "type": "paraphrase", "query": "got a new phone and the authenticator codes no longer work", "relevant": ["sop:mfa-reset"]}
+{"id": "p23", "type": "paraphrase", "query": "my remote connection to the office keeps dropping every few minutes at the hotel", "relevant": ["sop:vpn-disconnects"]}
+{"id": "p24", "type": "paraphrase", "query": "please give me access to the finance team's shared inbox", "relevant": ["sop:shared-mailbox-access"]}
+{"id": "p25", "type": "paraphrase", "query": "the revenue report still shows numbers from yesterday", "relevant": ["sop:dashboard-not-loading"]}
+{"id": "p26", "type": "paraphrase", "query": "I forgot my login password", "relevant": ["sop:password-reset"]}
+{"id": "p27", "type": "paraphrase", "query": "I need a copy of the paid diagramming software for my new role", "relevant": ["sop:software-license-request"]}
+{"id": "p28", "type": "paraphrase", "query": "pods of our database cluster still run the old image after the update", "relevant": ["runbooks:kubernetes/KubeStatefulSetUpdateNotRolledOut"]}
+{"id": "p29", "type": "paraphrase", "query": "monitoring server stopped picking up its new settings after we edited them", "relevant": ["runbooks:prometheus/PrometheusBadConfig", "runbooks:prometheus-operator/ConfigReloaderSidecarErrors"]}
+{"id": "p30", "type": "paraphrase", "query": "new connections are being dropped because the kernel connection tracking table is full", "relevant": ["runbooks:node/NodeHighNumberConntrackEntriesUsed"]}
+{"id": "p31", "type": "paraphrase", "query": "the agent on a node that runs containers is not responding", "relevant": ["runbooks:kubernetes/KubeletDown"]}
+{"id": "p32", "type": "paraphrase", "query": "command line tool cannot talk to the cluster at all, requests time out", "relevant": ["runbooks:kubernetes/KubeAPIDown", "website:debug-cluster/troubleshoot-kubectl"]}
+{"id": "k01", "type": "keyword", "query": "KubePodCrashLooping firing for checkout-api", "relevant": ["runbooks:kubernetes/KubePodCrashLooping"]}
+{"id": "k02", "type": "keyword", "query": "etcdNoLeader alert", "relevant": ["runbooks:etcd/etcdNoLeader"]}
+{"id": "k03", "type": "keyword", "query": "etcd members down, cluster lost quorum", "relevant": ["runbooks:etcd/etcdMembersDown", "runbooks:etcd/etcdInsufficientMembers"]}
+{"id": "k04", "type": "keyword", "query": "KubeletTooManyPods on node-7", "relevant": ["runbooks:kubernetes/KubeletTooManyPods"]}
+{"id": "k05", "type": "keyword", "query": "PrometheusRemoteWriteBehind alert since 02:00", "relevant": ["runbooks:prometheus/PrometheusRemoteWriteBehind"]}
+{"id": "k06", "type": "keyword", "query": "kube-proxy down on several nodes", "relevant": ["runbooks:kubernetes/KubeProxyDown"]}
+{"id": "k07", "type": "keyword", "query": "crictl to inspect containers on a node", "relevant": ["website:debug-cluster/crictl"]}
+{"id": "k08", "type": "keyword", "query": "kubectl debug node", "relevant": ["website:debug-cluster/kubectl-node-debug"]}
+{"id": "k09", "type": "keyword", "query": "debug statefulset", "relevant": ["website:debug-application/debug-statefulset"]}
+{"id": "k10", "type": "keyword", "query": "KubeSchedulerDown", "relevant": ["runbooks:kubernetes/KubeSchedulerDown"]}
+{"id": "k11", "type": "keyword", "query": "etcd high fsync durations", "relevant": ["runbooks:etcd/etcdHighFsyncDurations"]}
+{"id": "k12", "type": "keyword", "query": "AlertmanagerConfigInconsistent", "relevant": ["runbooks:alertmanager/AlertmanagerConfigInconsistent"]}
+{"id": "k13", "type": "keyword", "query": "VPN error 809", "relevant": ["sop:vpn-disconnects"]}
