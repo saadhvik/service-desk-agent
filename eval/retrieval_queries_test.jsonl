@@ -1,0 +1,30 @@
+{"id": "t01", "type": "exact_code", "query": "migration aborted: SQLSTATE 42P01 relation customers does not exist", "relevant": ["postgres:sqlstate-class-42"]}
+{"id": "t02", "type": "exact_code", "query": "replica reports SQLSTATE 57P01 terminating connection due to administrator command", "relevant": ["postgres:sqlstate-class-57"]}
+{"id": "t03", "type": "exact_code", "query": "payment insert failed with SQLSTATE 23503 foreign key violation", "relevant": ["postgres:sqlstate-class-23"]}
+{"id": "t04", "type": "exact_code", "query": "query cancelled SQLSTATE 57014 canceling statement due to statement timeout", "relevant": ["postgres:sqlstate-class-57"]}
+{"id": "t05", "type": "exact_code", "query": "ETL error SQLSTATE 22001 value too long for type character varying(50)", "relevant": ["postgres:sqlstate-class-22"]}
+{"id": "t06", "type": "exact_code", "query": "serializable transaction failed SQLSTATE 40001 could not serialize access", "relevant": ["postgres:sqlstate-class-40"]}
+{"id": "t07", "type": "exact_code", "query": "Edge says NET::ERR_CERT_COMMON_NAME_INVALID for the HR portal", "relevant": ["sop:browser-certificate-error"]}
+{"id": "t08", "type": "exact_code", "query": "sign in page shows AUTH_ACCOUNT_LOCKED", "relevant": ["sop:sso-account-lockout"]}
+{"id": "t09", "type": "exact_code", "query": "VPN client log: VPN_TLS_HANDSHAKE_FAILED after update", "relevant": ["sop:vpn-disconnects"]}
+{"id": "t10", "type": "exact_code", "query": "login prompt returns MFA_FACTOR_NOT_FOUND", "relevant": ["sop:mfa-reset"]}
+{"id": "t11", "type": "paraphrase", "query": "the database key-value store behind the cluster is answering requests very slowly", "relevant": ["runbooks:etcd/etcdGRPCRequestsSlow"]}
+{"id": "t12", "type": "paraphrase", "query": "a background agent that should run on every machine is missing from some of them", "relevant": ["runbooks:kubernetes/KubeDaemonSetNotScheduled", "runbooks:kubernetes/KubeDaemonSetMisScheduled"]}
+{"id": "t13", "type": "paraphrase", "query": "nodes are full: the cluster has handed out more memory than it physically has", "relevant": ["runbooks:kubernetes/KubeMemoryOvercommit"]}
+{"id": "t14", "type": "paraphrase", "query": "a machine keeps switching between healthy and unhealthy every few minutes", "relevant": ["runbooks:kubernetes/KubeNodeReadinessFlapping"]}
+{"id": "t15", "type": "paraphrase", "query": "monitoring stopped storing new data points", "relevant": ["runbooks:prometheus/PrometheusNotIngestingSamples"]}
+{"id": "t16", "type": "paraphrase", "query": "sending metrics to the long-term storage backend keeps failing", "relevant": ["runbooks:prometheus/PrometheusRemoteStorageFailures"]}
+{"id": "t17", "type": "paraphrase", "query": "a host is dropping incoming packets on its network interface", "relevant": ["runbooks:node/NodeNetworkReceiveErrs"]}
+{"id": "t18", "type": "paraphrase", "query": "the server is running out of inodes even though there is free disk space", "relevant": ["runbooks:node/NodeFilesystemAlmostOutOfFiles", "runbooks:node/NodeFilesystemFilesFillingUp"]}
+{"id": "t19", "type": "paraphrase", "query": "new pods take a very long time to start on one node", "relevant": ["runbooks:kubernetes/KubeletPodStartUpLatencyHigh"]}
+{"id": "t20", "type": "paraphrase", "query": "my container is running but behaving strangely, how do I troubleshoot it live", "relevant": ["website:debug-application/debug-running-pod"]}
+{"id": "t21", "type": "paraphrase", "query": "I want a record of who did what against the cluster API", "relevant": ["website:debug-cluster/audit"]}
+{"id": "t22", "type": "paraphrase", "query": "colleague left, I need to see their team calendar and mailbox", "relevant": ["sop:shared-mailbox-access"]}
+{"id": "t23", "type": "paraphrase", "query": "my password expired over the weekend and I can't get in", "relevant": ["sop:password-reset"]}
+{"id": "t24", "type": "paraphrase", "query": "lost my phone, can't approve sign-in requests", "relevant": ["sop:mfa-reset"]}
+{"id": "t25", "type": "paraphrase", "query": "the internal site says the connection is not private", "relevant": ["sop:browser-certificate-error"]}
+{"id": "t26", "type": "keyword", "query": "KubeHpaReplicasMismatch", "relevant": ["runbooks:kubernetes/KubeHpaReplicasMismatch"]}
+{"id": "t27", "type": "keyword", "query": "etcdBackendQuotaLowSpace firing", "relevant": ["runbooks:etcd/etcdBackendQuotaLowSpace"]}
+{"id": "t28", "type": "keyword", "query": "Watchdog alert", "relevant": ["runbooks:general/Watchdog"]}
+{"id": "t29", "type": "keyword", "query": "monitor node health with node problem detector", "relevant": ["website:debug-cluster/monitor-node-health"]}
+{"id": "t30", "type": "keyword", "query": "PrometheusOperatorReconcileErrors", "relevant": ["runbooks:prometheus-operator/PrometheusOperatorReconcileErrors"]}
