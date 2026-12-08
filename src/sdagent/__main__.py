@@ -4,7 +4,7 @@ import sys
 
 from . import datacards, evaluate, fetch
 
-COMMANDS = ("fetch", "datacards", "eval", "week2", "all")
+COMMANDS = ("fetch", "datacards", "eval", "week2", "week3", "all")
 
 
 def main(argv: list[str]) -> None:
@@ -21,6 +21,9 @@ def main(argv: list[str]) -> None:
     if cmd in ("week2", "all"):
         from . import week2  # torch import is slow; load only when needed
         print("wrote", week2.run())
+    if cmd == "week3":  # needs the Docker Postgres; not part of "all"
+        from . import week3
+        print("wrote", week3.run())
 
 
 if __name__ == "__main__":

@@ -6,7 +6,62 @@ An IT service desk system with four parts:
 - it detects incident storms;
 - it resolves routine tickets with tools, under human approval for anything that changes state.
 
-Status: **week 2 of 6**. Data audit, baselines, SLA-breach and survival models, and tabular routing are done. RAG, the agent and storm detection come next.
+Status: **week 3 of 6**. Data audit, SLA-breach and survival models, tabular routing, and versioned runbook retrieval are done. The router, tools, agent and storm detection come next.
+
+## Week 3: change-aware runbook retrieval
+
+Source: `reports/eval_week3.json`. Code: `src/sdagent/rag.py`.
+
+### Corpus
+
+176 documents, 440 chunks, each fetched at a pinned commit and stored with its source URL and SHA:
+
+| Source | Docs | Licence |
+|---|---|---|
+| prometheus-operator/runbooks (Kubernetes alert runbooks) | 108 | Apache-2.0 |
+| kubernetes/website, `docs/tasks/debug` | 17 | CC BY 4.0 |
+| PostgreSQL `errcodes.txt`, one doc per SQLSTATE class | 43 | PostgreSQL License |
+| Service desk SOPs in `docs/sops/` | 8 | Written for this project; no public source exists |
+
+AWS docs were left out: the `awsdocs` repos were archived in June 2023. Indexing stale docs is exactly the failure this system exists to prevent.
+
+### Versioning
+
+Every document has a content hash.
+- **Unchanged:** re-ingesting an unchanged corpus writes nothing (176 unchanged, 0 written).
+- **Changed:** a changed document gets a new version in one transaction. The old chunks are closed with `valid_to = now()` and kept for audit; the new chunks are inserted.
+- **Removed:** a document that disappears from its source is closed.
+- **Enforcement:** retrieval reads only open rows, and a partial unique index allows one live version per chunk.
+
+`tests/test_rag.py` runs against the real database. It updates a runbook, then checks that **every** retrieval mode never returns the old text.
+
+### Retrieval quality
+
+The query sets were written by me, the builder, not taken from real users.
+- **Dev set:** 60 queries, committed before the first run.
+- **Held-out set:** 30 queries, committed before it was ever scored.
+
+Queries come in three kinds:
+- exact error codes (SQLSTATE, browser certificate errors);
+- paraphrased tickets that avoid the runbook's wording;
+- alert names.
+
+Metrics are document-level. Embeddings are bge-small-en-v1.5; the re-ranker is ms-marco-MiniLM-L6-v2.
+
+| Mode | Dev MRR | Held-out MRR | Held-out Recall@10 | Held-out nDCG@10 | p50 latency |
+|---|---|---|---|---|---|
+| BM25 | 0.599 | 0.656 | 0.800 | 0.689 | 9 ms |
+| Dense | 0.786 | 0.750 | 0.900 | 0.787 | 27 ms |
+| Hybrid (BM25 + dense + exact codes, RRF) | 0.742 | 0.797 | 0.867 | 0.814 | 35 ms |
+| Hybrid + cross-encoder re-rank | 0.765 | **0.850** | 0.900 | **0.863** | 714 ms |
+| Adaptive: hybrid if the query has an error code, else dense | **0.828** | 0.779 | 0.900 | 0.809 | 28 ms |
+
+What this shows, plainly:
+- **Exact codes need the keyword side.** Every fused mode reaches MRR 1.0 on error-code queries in both sets. Dense alone reaches 0.83–0.91.
+- **Fusion dilutes dense on paraphrased tickets.** On dev, paraphrase MRR falls from 0.714 to 0.547. That is why the adaptive mode was chosen.
+- **The dev choice did not win on the held-out set.** There, the re-ranked hybrid was best. With 30 queries, a gap of 0.05–0.07 MRR comes down to a few queries, so no mode is clearly best yet. A larger held-out set will decide the default.
+- **The re-ranker costs about 25 times the latency.** That is affordable inside the agent loop, where an LLM call takes seconds, but not for the sub-10 ms router.
+- **Known failure:** queries that are only an alert name (e.g. `KubeletTooManyPods`) sometimes miss in dense mode. CamelCase identifiers are not treated as codes yet, and that change will be tested on new queries.
 
 ## Week 2 results
 
@@ -97,6 +152,7 @@ uv sync
 uv run python -m sdagent all        # download data, data cards, baselines, week-2 models (~1 min on CPU)
 uv run pytest -q
 docker compose -f infra/docker-compose.yml up -d   # Postgres+pgvector, Redis, Prometheus, Grafana
+uv run python -m sdagent week3      # fetch runbooks at pinned commits, ingest, run retrieval evals
 ```
 
 ## Safety design
@@ -109,7 +165,7 @@ Every tool call is written to `tool_calls`. A database `CHECK` constraint reject
 |---|---|
 | 1 | Data cards, leakage checks, infrastructure, baseline evals (done) |
 | 2 | SLA breach, survival and tabular routing models (done) |
-| 3 | Versioned runbook RAG with hybrid search and a tombstone test |
+| 3 | Versioned runbook RAG with hybrid search and a tombstone test (done) |
 | 4 | Text router (distilled, ONNX), deterministic tools, approval queue, red-team CI |
 | 5 | LangGraph agent with step and token budgets; storm detection on injected storms |
 | 6 | Grafana dashboard, write-up |

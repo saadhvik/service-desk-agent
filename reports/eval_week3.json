@@ -1,0 +1,517 @@
+{
+  "generated_utc": "2026-12-08T22:53:54+00:00",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "chunk_chars": 1000,
+  "overlap": 150,
+  "ingest": {
+    "unchanged": 176,
+    "new": 0,
+    "updated": 0,
+    "retired": 0,
+    "chunks_written": 0,
+    "live_docs": 176,
+    "live_chunks": 440,
+    "seconds": 2.8
+  },
+  "retrieval": {
+    "dev": {
+      "n_queries": 60,
+      "by_type_n": {
+        "exact_code": 15,
+        "keyword": 13,
+        "paraphrase": 32
+      },
+      "bm25": {
+        "recall@10": 0.7,
+        "mrr": 0.5986,
+        "ndcg@10": 0.6158,
+        "hit@1": 0.5167,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 0.9333,
+            "mrr": 0.7833
+          },
+          "keyword": {
+            "recall@10": 0.9231,
+            "mrr": 0.8846
+          },
+          "paraphrase": {
+            "recall@10": 0.5,
+            "mrr": 0.3958
+          }
+        },
+        "latency_ms_p50": 9.2,
+        "latency_ms_p95": 12.6
+      },
+      "dense": {
+        "recall@10": 0.8694,
+        "mrr": 0.7861,
+        "ndcg@10": 0.7965,
+        "hit@1": 0.7167,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 0.9333,
+            "mrr": 0.8333
+          },
+          "keyword": {
+            "recall@10": 1.0,
+            "mrr": 0.9103
+          },
+          "paraphrase": {
+            "recall@10": 0.7865,
+            "mrr": 0.7135
+          }
+        },
+        "latency_ms_p50": 28.9,
+        "latency_ms_p95": 85.9
+      },
+      "hybrid": {
+        "recall@10": 0.8056,
+        "mrr": 0.7417,
+        "ndcg@10": 0.7474,
+        "hit@1": 0.6833,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "keyword": {
+            "recall@10": 0.9231,
+            "mrr": 0.9231
+          },
+          "paraphrase": {
+            "recall@10": 0.6667,
+            "mrr": 0.5469
+          }
+        },
+        "latency_ms_p50": 33.6,
+        "latency_ms_p95": 42.3
+      },
+      "hybrid_rerank": {
+        "recall@10": 0.8722,
+        "mrr": 0.7646,
+        "ndcg@10": 0.7751,
+        "hit@1": 0.6833,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 1.0,
+            "mrr": 0.9667
+          },
+          "keyword": {
+            "recall@10": 1.0,
+            "mrr": 0.9103
+          },
+          "paraphrase": {
+            "recall@10": 0.7604,
+            "mrr": 0.6107
+          }
+        },
+        "latency_ms_p50": 710.8,
+        "latency_ms_p95": 1026.2
+      },
+      "adaptive": {
+        "recall@10": 0.8861,
+        "mrr": 0.8278,
+        "ndcg@10": 0.8316,
+        "hit@1": 0.7833,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "keyword": {
+            "recall@10": 1.0,
+            "mrr": 0.9103
+          },
+          "paraphrase": {
+            "recall@10": 0.7865,
+            "mrr": 0.7135
+          }
+        },
+        "latency_ms_p50": 31.9,
+        "latency_ms_p95": 45.8
+      },
+      "misses_adaptive": [
+        {
+          "id": "p01",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-application/debug-pods",
+            "website:debug-application/debug-service",
+            "website:debug-application/debug-running-pod"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubePodCrashLooping"
+          ],
+          "recall@10": 1.0,
+          "mrr": 0.25,
+          "ndcg@10": 0.431,
+          "hit@1": 0.0
+        },
+        {
+          "id": "p02",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-application/debug-pods",
+            "runbooks:kubernetes/KubeDaemonSetNotScheduled",
+            "runbooks:kubernetes/KubePodNotReady"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubeNodeNotReady"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "p10",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-cluster/resource-usage-monitoring",
+            "runbooks:etcd/etcdNoLeader",
+            "runbooks:prometheus/PrometheusRemoteWriteBehind"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubeClientCertificateExpiration"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "p12",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-application/debug-service",
+            "runbooks:etcd/etcdNoLeader",
+            "website:debug-application/debug-pods"
+          ],
+          "relevant": [
+            "runbooks:general/NodeNetworkInterfaceFlapping"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "p14",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-cluster/resource-usage-monitoring",
+            "runbooks:prometheus/PrometheusDuplicateTimestamps",
+            "website:debug-cluster/resource-metrics-pipeline"
+          ],
+          "relevant": [
+            "runbooks:general/TargetDown"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "p17",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-application/debug-pods",
+            "runbooks:kubernetes/KubeDaemonSetRolloutStuck",
+            "website:debug-application/debug-running-pod"
+          ],
+          "relevant": [
+            "website:debug-application/debug-init-containers"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "p30",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-cluster/topology",
+            "runbooks:node/NodeRAIDDegraded",
+            "runbooks:etcd/etcdGRPCRequestsSlow"
+          ],
+          "relevant": [
+            "runbooks:node/NodeHighNumberConntrackEntriesUsed"
+          ],
+          "recall@10": 1.0,
+          "mrr": 0.25,
+          "ndcg@10": 0.431,
+          "hit@1": 0.0
+        },
+        {
+          "id": "p31",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-application/debug-service",
+            "website:debug-application/debug-pods",
+            "website:debug-application/debug-running-pod"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubeletDown"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "p32",
+          "type": "paraphrase",
+          "top3": [
+            "runbooks:kubernetes/KubeDeploymentGenerationMismatch",
+            "website:debug-application/debug-service",
+            "website:debug-cluster/troubleshoot-kubectl"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubeAPIDown",
+            "website:debug-cluster/troubleshoot-kubectl"
+          ],
+          "recall@10": 0.5,
+          "mrr": 0.333,
+          "ndcg@10": 0.307,
+          "hit@1": 0.0
+        },
+        {
+          "id": "k04",
+          "type": "keyword",
+          "top3": [
+            "website:debug-application/debug-service",
+            "runbooks:prometheus-operator/PrometheusOperatorNodeLookupErrors",
+            "runbooks:kubernetes/KubeletTooManyPods"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubeletTooManyPods"
+          ],
+          "recall@10": 1.0,
+          "mrr": 0.333,
+          "ndcg@10": 0.5,
+          "hit@1": 0.0
+        }
+      ]
+    },
+    "test_held_out": {
+      "n_queries": 30,
+      "by_type_n": {
+        "exact_code": 10,
+        "keyword": 5,
+        "paraphrase": 15
+      },
+      "bm25": {
+        "recall@10": 0.8,
+        "mrr": 0.6556,
+        "ndcg@10": 0.6891,
+        "hit@1": 0.5667,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 1.0,
+            "mrr": 0.8083
+          },
+          "keyword": {
+            "recall@10": 1.0,
+            "mrr": 0.9
+          },
+          "paraphrase": {
+            "recall@10": 0.6,
+            "mrr": 0.4722
+          }
+        },
+        "latency_ms_p50": 9.5,
+        "latency_ms_p95": 18.5
+      },
+      "dense": {
+        "recall@10": 0.9,
+        "mrr": 0.7497,
+        "ndcg@10": 0.7865,
+        "hit@1": 0.6667,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 1.0,
+            "mrr": 0.9125
+          },
+          "keyword": {
+            "recall@10": 1.0,
+            "mrr": 0.84
+          },
+          "paraphrase": {
+            "recall@10": 0.8,
+            "mrr": 0.6111
+          }
+        },
+        "latency_ms_p50": 27.2,
+        "latency_ms_p95": 33.2
+      },
+      "hybrid": {
+        "recall@10": 0.8667,
+        "mrr": 0.7972,
+        "ndcg@10": 0.8144,
+        "hit@1": 0.7667,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "keyword": {
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "paraphrase": {
+            "recall@10": 0.7333,
+            "mrr": 0.5944
+          }
+        },
+        "latency_ms_p50": 35.0,
+        "latency_ms_p95": 43.2
+      },
+      "hybrid_rerank": {
+        "recall@10": 0.9,
+        "mrr": 0.85,
+        "ndcg@10": 0.8631,
+        "hit@1": 0.8,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 1.0,
+            "mrr": 0.95
+          },
+          "keyword": {
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "paraphrase": {
+            "recall@10": 0.8,
+            "mrr": 0.7333
+          }
+        },
+        "latency_ms_p50": 714.4,
+        "latency_ms_p95": 1016.8
+      },
+      "adaptive": {
+        "recall@10": 0.9,
+        "mrr": 0.7789,
+        "ndcg@10": 0.8093,
+        "hit@1": 0.7,
+        "by_type": {
+          "exact_code": {
+            "recall@10": 1.0,
+            "mrr": 1.0
+          },
+          "keyword": {
+            "recall@10": 1.0,
+            "mrr": 0.84
+          },
+          "paraphrase": {
+            "recall@10": 0.8,
+            "mrr": 0.6111
+          }
+        },
+        "latency_ms_p50": 27.9,
+        "latency_ms_p95": 40.3
+      },
+      "misses_adaptive": [
+        {
+          "id": "t12",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-application/debug-running-pod",
+            "runbooks:prometheus/PrometheusMissingRuleEvaluations",
+            "website:debug-application/debug-pods"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubeDaemonSetNotScheduled",
+            "runbooks:kubernetes/KubeDaemonSetMisScheduled"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "t14",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-cluster/monitor-node-health",
+            "runbooks:etcd/etcdInsufficientMembers",
+            "runbooks:prometheus/PrometheusDuplicateTimestamps"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubeNodeReadinessFlapping"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "t15",
+          "type": "paraphrase",
+          "top3": [
+            "runbooks:prometheus/PrometheusDuplicateTimestamps",
+            "sop:dashboard-not-loading",
+            "runbooks:node/NodeFilesystemSpaceFillingUp"
+          ],
+          "relevant": [
+            "runbooks:prometheus/PrometheusNotIngestingSamples"
+          ],
+          "recall@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@10": 0.0,
+          "hit@1": 0.0
+        },
+        {
+          "id": "t17",
+          "type": "paraphrase",
+          "top3": [
+            "runbooks:general/NodeNetworkInterfaceFlapping",
+            "runbooks:node/NodeNetworkTransmitErrs",
+            "runbooks:node/NodeNetworkReceiveErrs"
+          ],
+          "relevant": [
+            "runbooks:node/NodeNetworkReceiveErrs"
+          ],
+          "recall@10": 1.0,
+          "mrr": 0.333,
+          "ndcg@10": 0.5,
+          "hit@1": 0.0
+        },
+        {
+          "id": "t21",
+          "type": "paraphrase",
+          "top3": [
+            "website:debug-application/debug-running-pod",
+            "runbooks:kubernetes/KubeAggregatedAPIDown",
+            "website:debug-cluster/audit"
+          ],
+          "relevant": [
+            "website:debug-cluster/audit"
+          ],
+          "recall@10": 1.0,
+          "mrr": 0.333,
+          "ndcg@10": 0.5,
+          "hit@1": 0.0
+        },
+        {
+          "id": "t26",
+          "type": "keyword",
+          "top3": [
+            "runbooks:kubernetes/KubeStatefulSetGenerationMismatch",
+            "runbooks:kubernetes/KubeDeploymentGenerationMismatch",
+            "runbooks:kubernetes/KubeStatefulSetReplicasMismatch"
+          ],
+          "relevant": [
+            "runbooks:kubernetes/KubeHpaReplicasMismatch"
+          ],
+          "recall@10": 1.0,
+          "mrr": 0.2,
+          "ndcg@10": 0.387,
+          "hit@1": 0.0
+        }
+      ]
+    }
+  }
+}

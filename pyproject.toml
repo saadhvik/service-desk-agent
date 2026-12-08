@@ -10,8 +10,13 @@ dependencies = [
     "lifelines>=0.30.0",
     "lightgbm>=4.7.0",
     "pandas>=3.1.2",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.10",
     "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "rank-bm25>=0.2.2",
     "scikit-learn>=1.9.1",
+    "sentence-transformers>=6.3.0",
     "torch>=2.15.0",
 ]
 
