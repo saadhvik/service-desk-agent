@@ -1,0 +1,156 @@
+{"id": "sso_lockout-00", "intent": "sso_lockout", "text": "cant login to anything this morning, says account locked. i did change my pwd yesterday on my laptop"}
+{"id": "sso_lockout-01", "intent": "sso_lockout", "text": "Hi team, SSO page keeps telling me my account is locked out. Tried 3 times. Need access for the 10am client call!!"}
+{"id": "sso_lockout-02", "intent": "sso_lockout", "text": "locked out again?? this is the second time this week"}
+{"id": "sso_lockout-03", "intent": "sso_lockout", "text": "Single sign-on won't let me in: 'Your account is locked'. My iPhone mail app was still using my old password I think."}
+{"id": "sso_lockout-04", "intent": "sso_lockout", "text": "Good morning, I am not able to sign into the portal, it is showing account locked message. Kindly unlock. Regards, Ramesh"}
+{"id": "sso_lockout-05", "intent": "sso_lockout", "text": "AUTH_ACCOUNT_LOCKED when signing into workday"}
+{"id": "sso_lockout-06", "intent": "sso_lockout", "text": "hey - got locked out after fat-fingering my password a bunch. can someone unlock pls"}
+{"id": "sso_lockout-07", "intent": "sso_lockout", "text": "Account lockout - user jsmith - all apps behind SSO"}
+{"id": "sso_lockout-08", "intent": "sso_lockout", "text": "my account got locked overnight and I wasn't even using my computer. is that normal?"}
+{"id": "sso_lockout-09", "intent": "sso_lockout", "text": "Login says too many failed attempts, account temporarily locked. I need to submit timesheets today"}
+{"id": "sso_lockout-10", "intent": "sso_lockout", "text": "Forwarded from manager: Priya cannot sign in, account shows as locked, please help asap"}
+{"id": "sso_lockout-11", "intent": "sso_lockout", "text": "SSO lockout on my outlook + teams + jira since 8am"}
+{"id": "password_reset-00", "intent": "password_reset", "text": "forgot my password after vacation, the self service thing doesnt recognize my phone number"}
+{"id": "password_reset-01", "intent": "password_reset", "text": "Password expired and the reset link in the email is not working"}
+{"id": "password_reset-02", "intent": "password_reset", "text": "I need my password reset please, I can't remember it"}
+{"id": "password_reset-03", "intent": "password_reset", "text": "PASSWORD_EXPIRED shown at windows login screen, can't get to desktop"}
+{"id": "password_reset-04", "intent": "password_reset", "text": "new starter here, never got my initial password. who do I ask?"}
+{"id": "password_reset-05", "intent": "password_reset", "text": "Hi, my password expired while I was on leave. Self-service reset says my account is not enrolled."}
+{"id": "password_reset-06", "intent": "password_reset", "text": "reset pwd for user mlopez - she is on site and verified with badge"}
+{"id": "password_reset-07", "intent": "password_reset", "text": "Windows says my password has expired and must be changed but the change screen gives an error"}
+{"id": "password_reset-08", "intent": "password_reset", "text": "can u reset my password, I wrote it on a sticky note and lost it lol"}
+{"id": "password_reset-09", "intent": "password_reset", "text": "Password reset request. Self service portal times out every time."}
+{"id": "password_reset-10", "intent": "password_reset", "text": "my login password stopped working today, didn't change anything"}
+{"id": "password_reset-11", "intent": "password_reset", "text": "Please reset my network password, it keeps saying incorrect even though I'm sure it's right"}
+{"id": "mfa_reset-00", "intent": "mfa_reset", "text": "switched to a new android phone and my authenticator app is empty now. can't log in"}
+{"id": "mfa_reset-01", "intent": "mfa_reset", "text": "Lost my phone on the train, cannot approve push notifications for sign in"}
+{"id": "mfa_reset-02", "intent": "mfa_reset", "text": "MFA_FACTOR_NOT_FOUND after I reinstalled the authenticator"}
+{"id": "mfa_reset-03", "intent": "mfa_reset", "text": "I'm not getting the 2FA prompts on my phone anymore"}
+{"id": "mfa_reset-04", "intent": "mfa_reset", "text": "need my multi factor reset, phone was replaced under warranty"}
+{"id": "mfa_reset-05", "intent": "mfa_reset", "text": "The verification code from my authenticator is always rejected"}
+{"id": "mfa_reset-06", "intent": "mfa_reset", "text": "Hello, I got a new work mobile. How do I move my MFA to it? Old phone already returned."}
+{"id": "mfa_reset-07", "intent": "mfa_reset", "text": "two-step verification broken - phone number changed"}
+{"id": "mfa_reset-08", "intent": "mfa_reset", "text": "authenticator app says no accounts after iOS update, I'm stuck at the code screen"}
+{"id": "mfa_reset-09", "intent": "mfa_reset", "text": "Pls reset my MFA token, im travelling and lost access to my phone"}
+{"id": "mfa_reset-10", "intent": "mfa_reset", "text": "can't complete the security check when logging in, it wants a code I don't have"}
+{"id": "mfa_reset-11", "intent": "mfa_reset", "text": "my yubikey stopped being accepted at sign in"}
+{"id": "license_request-00", "intent": "license_request", "text": "Could I get a Figma license? starting on the design team next week"}
+{"id": "license_request-01", "intent": "license_request", "text": "Need Tableau Creator access for the quarterly reporting project. Cost centre 4410."}
+{"id": "license_request-02", "intent": "license_request", "text": "Visio says no license available when I open it"}
+{"id": "license_request-03", "intent": "license_request", "text": "requesting adobe acrobat pro for contract redlines"}
+{"id": "license_request-04", "intent": "license_request", "text": "LICENSE_SEAT_UNAVAILABLE in Power BI desktop publish"}
+{"id": "license_request-05", "intent": "license_request", "text": "Hi! Can I please have a copy of Microsoft Project installed on my laptop?"}
+{"id": "license_request-06", "intent": "license_request", "text": "our team needs 3 more Jira seats for the contractors starting Monday"}
+{"id": "license_request-07", "intent": "license_request", "text": "Software request: SPSS for analytics course"}
+{"id": "license_request-08", "intent": "license_request", "text": "my AutoCAD trial expired, need a real license please"}
+{"id": "license_request-09", "intent": "license_request", "text": "Please assign me a Smartsheet license, manager approved in email"}
+{"id": "license_request-10", "intent": "license_request", "text": "Can I get access to Snagit, I need it for documentation screenshots"}
+{"id": "license_request-11", "intent": "license_request", "text": "license for zoom webinar add-on needed for townhall"}
+{"id": "mailbox_access-00", "intent": "mailbox_access", "text": "Please add me to the payroll@ shared mailbox, I'm covering for Anna"}
+{"id": "mailbox_access-01", "intent": "mailbox_access", "text": "can't open the support inbox in outlook anymore, says I don't have permission"}
+{"id": "mailbox_access-02", "intent": "mailbox_access", "text": "need delegate access to my boss's calendar"}
+{"id": "mailbox_access-03", "intent": "mailbox_access", "text": "MAILBOX_ACCESS_DENIED opening hr-recruiting mailbox"}
+{"id": "mailbox_access-04", "intent": "mailbox_access", "text": "Hi - I was moved to the AP team, can I get access to the invoices shared mailbox?"}
+{"id": "mailbox_access-05", "intent": "mailbox_access", "text": "shared calendar for meeting rooms not showing up for me"}
+{"id": "mailbox_access-06", "intent": "mailbox_access", "text": "Request: read access to the legal team mailbox for audit (approved by J. Ortiz)"}
+{"id": "mailbox_access-07", "intent": "mailbox_access", "text": "the team inbox disappeared from my outlook folder list"}
+{"id": "mailbox_access-08", "intent": "mailbox_access", "text": "can you give Mark send-as rights on the sales@ address"}
+{"id": "mailbox_access-09", "intent": "mailbox_access", "text": "I need to see the shared mailbox of my colleague who left last friday"}
+{"id": "mailbox_access-10", "intent": "mailbox_access", "text": "access to customer-escalations mailbox please"}
+{"id": "mailbox_access-11", "intent": "mailbox_access", "text": "outlook says you do not have permission to open this folder for the operations inbox"}
+{"id": "vpn_issue-00", "intent": "vpn_issue", "text": "VPN disconnects every 5 mins when I work from home"}
+{"id": "vpn_issue-01", "intent": "vpn_issue", "text": "cannot connect to vpn from hotel wifi in Berlin, stuck on connecting"}
+{"id": "vpn_issue-02", "intent": "vpn_issue", "text": "Error 809 when connecting to the company vpn"}
+{"id": "vpn_issue-03", "intent": "vpn_issue", "text": "vpn connected but i can't reach any internal sites"}
+{"id": "vpn_issue-04", "intent": "vpn_issue", "text": "VPN_TLS_HANDSHAKE_FAILED since the client auto-updated"}
+{"id": "vpn_issue-05", "intent": "vpn_issue", "text": "Remote access is super slow and drops whenever I join a video call"}
+{"id": "vpn_issue-06", "intent": "vpn_issue", "text": "is the VPN down? me and two others on my team can't connect"}
+{"id": "vpn_issue-07", "intent": "vpn_issue", "text": "GlobalConnect says 'gateway unreachable'"}
+{"id": "vpn_issue-08", "intent": "vpn_issue", "text": "Hi, anyconnect fails at login step, worked fine yesterday"}
+{"id": "vpn_issue-09", "intent": "vpn_issue", "text": "VPN keeps asking me to reauthenticate every few minutes"}
+{"id": "vpn_issue-10", "intent": "vpn_issue", "text": "working from airport lounge, vpn won't establish tunnel"}
+{"id": "vpn_issue-11", "intent": "vpn_issue", "text": "since the network change on friday the VPN client crashes on connect"}
+{"id": "cert_error-00", "intent": "cert_error", "text": "chrome says 'your connection is not private' on the intranet homepage"}
+{"id": "cert_error-01", "intent": "cert_error", "text": "NET::ERR_CERT_AUTHORITY_INVALID on confluence"}
+{"id": "cert_error-02", "intent": "cert_error", "text": "Getting certificate warnings for the expense tool, is it safe to continue?"}
+{"id": "cert_error-03", "intent": "cert_error", "text": "ERR_CERT_DATE_INVALID on internal wiki, only on my machine"}
+{"id": "cert_error-04", "intent": "cert_error", "text": "Firefox shows SEC_ERROR_UNKNOWN_ISSUER for the HR portal"}
+{"id": "cert_error-05", "intent": "cert_error", "text": "the time tracking site shows a red lock and a privacy error"}
+{"id": "cert_error-06", "intent": "cert_error", "text": "certificate error on the jenkins page, NET::ERR_CERT_COMMON_NAME_INVALID"}
+{"id": "cert_error-07", "intent": "cert_error", "text": "Safari cannot verify the identity of the website for our build server"}
+{"id": "cert_error-08", "intent": "cert_error", "text": "everyone on floor 3 getting cert warnings on the reporting site since this morning"}
+{"id": "cert_error-09", "intent": "cert_error", "text": "browser blocks the internal dashboard saying the certificate is not trusted"}
+{"id": "cert_error-10", "intent": "cert_error", "text": "new laptop - all internal https sites give security warnings"}
+{"id": "cert_error-11", "intent": "cert_error", "text": "privacy error when opening the benefits portal from the office network"}
+{"id": "dashboard_issue-00", "intent": "dashboard_issue", "text": "the sales dashboard still shows last week's numbers"}
+{"id": "dashboard_issue-01", "intent": "dashboard_issue", "text": "Power BI report tiles all show 'can't display the visual'"}
+{"id": "dashboard_issue-02", "intent": "dashboard_issue", "text": "DASHBOARD_REFRESH_FAILED on the exec KPI dashboard"}
+{"id": "dashboard_issue-03", "intent": "dashboard_issue", "text": "finance dashboard is just spinning forever"}
+{"id": "dashboard_issue-04", "intent": "dashboard_issue", "text": "Tableau workbook not refreshing since the weekend"}
+{"id": "dashboard_issue-05", "intent": "dashboard_issue", "text": "my manager sees data on the ops dashboard but I see empty charts"}
+{"id": "dashboard_issue-06", "intent": "dashboard_issue", "text": "Revenue numbers on the board dashboard look wrong, refresh date is 3 days old"}
+{"id": "dashboard_issue-07", "intent": "dashboard_issue", "text": "the looker dashboard throws an error loading the inventory explore"}
+{"id": "dashboard_issue-08", "intent": "dashboard_issue", "text": "KPI report missing yesterday's data"}
+{"id": "dashboard_issue-09", "intent": "dashboard_issue", "text": "Can't open the marketing funnel dashboard, it says data source credentials expired"}
+{"id": "dashboard_issue-10", "intent": "dashboard_issue", "text": "weekly churn report broken - says query failed"}
+{"id": "dashboard_issue-11", "intent": "dashboard_issue", "text": "charts on the customer health dashboard are blank this morning"}
+{"id": "database_error-00", "intent": "database_error", "text": "app logs: FATAL: remaining connection slots are reserved for non-replication superuser connections"}
+{"id": "database_error-01", "intent": "database_error", "text": "our service is throwing SQLSTATE 40P01 deadlock detected under load"}
+{"id": "database_error-02", "intent": "database_error", "text": "postgres replica lag is huge, reads return stale data"}
+{"id": "database_error-03", "intent": "database_error", "text": "ERROR: duplicate key value violates unique constraint orders_pkey"}
+{"id": "database_error-04", "intent": "database_error", "text": "db migration failed: relation 'invoices_v2' does not exist"}
+{"id": "database_error-05", "intent": "database_error", "text": "reporting queries time out with canceling statement due to statement timeout"}
+{"id": "database_error-06", "intent": "database_error", "text": "the billing database is refusing new connections"}
+{"id": "database_error-07", "intent": "database_error", "text": "SQLSTATE 53300 on the analytics cluster during month end"}
+{"id": "database_error-08", "intent": "database_error", "text": "could not extend file: No space left on device on the main postgres"}
+{"id": "database_error-09", "intent": "database_error", "text": "psql: FATAL password authentication failed for user etl_svc"}
+{"id": "database_error-10", "intent": "database_error", "text": "current transaction is aborted, commands ignored until end of transaction block"}
+{"id": "database_error-11", "intent": "database_error", "text": "batch import failing with invalid input syntax for type uuid"}
+{"id": "k8s_workload-00", "intent": "k8s_workload", "text": "checkout-api pods in CrashLoopBackOff after deploy"}
+{"id": "k8s_workload-01", "intent": "k8s_workload", "text": "our deployment is stuck, only 1 of 3 replicas ready"}
+{"id": "k8s_workload-02", "intent": "k8s_workload", "text": "pod stuck in Init:0/2 forever"}
+{"id": "k8s_workload-03", "intent": "k8s_workload", "text": "ImagePullBackOff on the new release of payments-worker"}
+{"id": "k8s_workload-04", "intent": "k8s_workload", "text": "cronjob nightly-export failed, job shows BackoffLimitExceeded"}
+{"id": "k8s_workload-05", "intent": "k8s_workload", "text": "HPA is at max replicas and latency is still bad on search-svc"}
+{"id": "k8s_workload-06", "intent": "k8s_workload", "text": "pods getting OOMKilled every few hours in the recommendations namespace"}
+{"id": "k8s_workload-07", "intent": "k8s_workload", "text": "statefulset kafka-2 didn't update to the new image"}
+{"id": "k8s_workload-08", "intent": "k8s_workload", "text": "service discovery broken, frontend can't resolve backend.svc.cluster.local"}
+{"id": "k8s_workload-09", "intent": "k8s_workload", "text": "namespace team-a: exceeded quota, can't create pods"}
+{"id": "k8s_workload-10", "intent": "k8s_workload", "text": "container cpu throttling very high for the ingest workers"}
+{"id": "k8s_workload-11", "intent": "k8s_workload", "text": "KubePodCrashLooping firing for notifications-svc"}
+{"id": "node_infra-00", "intent": "node_infra", "text": "worker-12 is NotReady"}
+{"id": "node_infra-01", "intent": "node_infra", "text": "disk on node ip-10-2-3-4 is 95% full"}
+{"id": "node_infra-02", "intent": "node_infra", "text": "ntp drift on db host, clock is 3 minutes off"}
+{"id": "node_infra-03", "intent": "node_infra", "text": "too many open files error on the build agents"}
+{"id": "node_infra-04", "intent": "node_infra", "text": "RAID degraded alert on storage-03"}
+{"id": "node_infra-05", "intent": "node_infra", "text": "network interface flapping on rack 4 host"}
+{"id": "node_infra-06", "intent": "node_infra", "text": "kubelet not running on node-7 after reboot"}
+{"id": "node_infra-07", "intent": "node_infra", "text": "conntrack table full on the edge nodes, connections dropping"}
+{"id": "node_infra-08", "intent": "node_infra", "text": "out of inodes on /var on the log server"}
+{"id": "node_infra-09", "intent": "node_infra", "text": "node keeps going ready/notready every few minutes"}
+{"id": "node_infra-10", "intent": "node_infra", "text": "high packet receive errors on eth0 of gateway-2"}
+{"id": "node_infra-11", "intent": "node_infra", "text": "filesystem predicted to fill within 4 hours on node-19"}
+{"id": "monitoring_alerting-00", "intent": "monitoring_alerting", "text": "we didn't get paged for the outage last night even though the alert fired"}
+{"id": "monitoring_alerting-01", "intent": "monitoring_alerting", "text": "alertmanager cluster members inconsistent"}
+{"id": "monitoring_alerting-02", "intent": "monitoring_alerting", "text": "prometheus not scraping the payments targets, all show down"}
+{"id": "monitoring_alerting-03", "intent": "monitoring_alerting", "text": "remote write to long term storage is falling behind"}
+{"id": "monitoring_alerting-04", "intent": "monitoring_alerting", "text": "Watchdog alert stopped arriving in the heartbeat channel"}
+{"id": "monitoring_alerting-05", "intent": "monitoring_alerting", "text": "prometheus config reload failed after my change to the rules"}
+{"id": "monitoring_alerting-06", "intent": "monitoring_alerting", "text": "rule evaluation failures in prometheus logs"}
+{"id": "monitoring_alerting-07", "intent": "monitoring_alerting", "text": "grafana panels show no data since prometheus restarted"}
+{"id": "monitoring_alerting-08", "intent": "monitoring_alerting", "text": "PrometheusNotIngestingSamples on the cluster monitoring stack"}
+{"id": "monitoring_alerting-09", "intent": "monitoring_alerting", "text": "alerts are firing twice in slack"}
+{"id": "monitoring_alerting-10", "intent": "monitoring_alerting", "text": "TargetDown for node-exporter on half the fleet"}
+{"id": "monitoring_alerting-11", "intent": "monitoring_alerting", "text": "alertmanager can't send to pagerduty, notifications failing"}
+{"id": "other-00", "intent": "other", "text": "printer on 2nd floor is jammed again"}
+{"id": "other-01", "intent": "other", "text": "can I get a second monitor for my desk?"}
+{"id": "other-02", "intent": "other", "text": "my laptop fan is really loud"}
+{"id": "other-03", "intent": "other", "text": "where do I find the expense policy?"}
+{"id": "other-04", "intent": "other", "text": "keyboard missing the E key"}
+{"id": "other-05", "intent": "other", "text": "how do I book a meeting room?"}
+{"id": "other-06", "intent": "other", "text": "new hire laptop request for Sam starting on the 14th"}
+{"id": "other-07", "intent": "other", "text": "the coffee machine in the kitchen is broken"}
+{"id": "other-08", "intent": "other", "text": "please update my job title in the directory"}
+{"id": "other-09", "intent": "other", "text": "my mouse is double clicking"}
+{"id": "other-10", "intent": "other", "text": "can someone show me how to set up an out of office reply"}
+{"id": "other-11", "intent": "other", "text": "headset microphone not working in teams calls"}
