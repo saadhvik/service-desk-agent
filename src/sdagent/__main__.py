@@ -4,7 +4,7 @@ import sys
 
 from . import datacards, evaluate, fetch
 
-COMMANDS = ("fetch", "datacards", "eval", "week2", "week3", "all")
+COMMANDS = ("fetch", "datacards", "eval", "week2", "week3", "week4", "all")
 
 
 def main(argv: list[str]) -> None:
@@ -24,6 +24,10 @@ def main(argv: list[str]) -> None:
     if cmd == "week3":  # needs the Docker Postgres; not part of "all"
         from . import week3
         print("wrote", week3.run())
+    if cmd == "week4":  # trains transformers on CPU (~20-40 min); not part of "all"
+        from . import week4, week4_router
+        print("wrote", week4_router.run())
+        print("wrote", week4.run())
 
 
 if __name__ == "__main__":

@@ -1,0 +1,152 @@
+{
+  "generated_utc": "2026-12-08T23:03:00+00:00",
+  "data": {
+    "train": 2860,
+    "val_unseen_templates": 572,
+    "holdout_hand_written": 156,
+    "intents": [
+      "cert_error",
+      "dashboard_issue",
+      "database_error",
+      "k8s_workload",
+      "license_request",
+      "mailbox_access",
+      "mfa_reset",
+      "monitoring_alerting",
+      "node_infra",
+      "other",
+      "password_reset",
+      "sso_lockout",
+      "vpn_issue"
+    ],
+    "l1_intents": [
+      "cert_error",
+      "license_request",
+      "mailbox_access",
+      "mfa_reset",
+      "password_reset",
+      "sso_lockout",
+      "vpn_issue"
+    ]
+  },
+  "tfidf_logreg": {
+    "val": {
+      "macro_f1": 0.952,
+      "accuracy": 0.9528,
+      "top2_accuracy": 0.9755,
+      "ece": 0.3501
+    },
+    "holdout": {
+      "macro_f1": 0.879,
+      "accuracy": 0.8782,
+      "top2_accuracy": 0.9423,
+      "ece": 0.1302
+    }
+  },
+  "teacher_modernbert": {
+    "val": {
+      "macro_f1": 0.757,
+      "accuracy": 0.785,
+      "top2_accuracy": 0.8444,
+      "ece": 0.0656
+    },
+    "holdout": {
+      "macro_f1": 0.9027,
+      "accuracy": 0.9038,
+      "top2_accuracy": 0.9615,
+      "ece": 0.0324
+    }
+  },
+  "student_minilm_no_kd": {
+    "val": {
+      "macro_f1": 0.8808,
+      "accuracy": 0.8864,
+      "top2_accuracy": 0.9633,
+      "ece": 0.0818
+    },
+    "holdout": {
+      "macro_f1": 0.8929,
+      "accuracy": 0.891,
+      "top2_accuracy": 0.9551,
+      "ece": 0.0615
+    }
+  },
+  "student_minilm_kd": {
+    "val": {
+      "macro_f1": 0.8433,
+      "accuracy": 0.8671,
+      "top2_accuracy": 0.9598,
+      "ece": 0.0788
+    },
+    "holdout": {
+      "macro_f1": 0.9001,
+      "accuracy": 0.8974,
+      "top2_accuracy": 0.9551,
+      "ece": 0.0753
+    }
+  },
+  "student_onnx_int8": {
+    "val": {
+      "macro_f1": 0.8885,
+      "accuracy": 0.8951,
+      "top2_accuracy": 0.9318,
+      "ece": 0.0738
+    },
+    "holdout": {
+      "macro_f1": 0.9001,
+      "accuracy": 0.8974,
+      "top2_accuracy": 0.9487,
+      "ece": 0.0722
+    },
+    "size_mb": 23.1,
+    "fp32_size_mb": 91.0
+  },
+  "auto_resolve": {
+    "chosen_on_val": {
+      "tau": 0.91,
+      "val_precision": 0.9879,
+      "val_coverage_of_l1": 0.8019
+    },
+    "holdout": {
+      "auto_resolved": 76,
+      "precision": 0.9737,
+      "coverage_of_true_l1": 0.881,
+      "wrong_auto_resolutions": [
+        {
+          "text": "Hi, anyconnect fails at login step, worked fine yesterday",
+          "true": "vpn_issue",
+          "pred": "mfa_reset",
+          "conf": 0.912
+        },
+        {
+          "text": "can someone show me how to set up an out of office reply",
+          "true": "other",
+          "pred": "mailbox_access",
+          "conf": 0.972
+        }
+      ]
+    }
+  },
+  "latency_ms_batch1_1thread": {
+    "tfidf_logreg": {
+      "p50": 0.92,
+      "p95": 2.41
+    },
+    "teacher_torch": {
+      "p50": 72.32,
+      "p95": 94.66
+    },
+    "student_torch": {
+      "p50": 8.3,
+      "p95": 11.38
+    },
+    "student_onnx_fp32": {
+      "p50": 3.89,
+      "p95": 5.18
+    },
+    "student_onnx_int8": {
+      "p50": 1.67,
+      "p95": 2.4
+    }
+  }
+}

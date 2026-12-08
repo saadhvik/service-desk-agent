@@ -6,7 +6,91 @@ An IT service desk system with four parts:
 - it detects incident storms;
 - it resolves routine tickets with tools, under human approval for anything that changes state.
 
-Status: **week 3 of 6**. Data audit, SLA-breach and survival models, tabular routing, and versioned runbook retrieval are done. The router, tools, agent and storm detection come next.
+Status: **week 4 of 6**. Done so far: SLA-breach and survival models, tabular routing, versioned runbook retrieval, the text router, L1 tools, the approval gate and red-team CI. The LLM agent and storm detection come next.
+
+## Week 4: router, tools and the approval gate
+
+Sources: `reports/eval_week4_router.json`, `reports/eval_week4_redteam.json`.
+
+### Text router (13 intents)
+
+**Data.** No LLM API key was available, so training tickets come from a seeded template generator (`ticketgen.py`):
+- 2,860 training tickets.
+- 572 validation tickets, built from templates the model never trained on.
+
+The test set is **156 hand-written tickets** (`eval/router_holdout.jsonl`). It was committed before the generator was written, in a messier style: typos, signatures, forwarded mail, non-native phrasing.
+
+| Model | Holdout Macro-F1 | Holdout Top-2 | Holdout ECE | p50 / p95 latency, batch 1, 1 thread |
+|---|---|---|---|---|
+| TF-IDF + logistic regression | 0.879 | 0.942 | 0.130 | 0.9 / 2.4 ms |
+| ModernBERT-base teacher (fine-tuned) | **0.903** | **0.962** | **0.032** | 72 / 95 ms |
+| MiniLM-L6 student, no distillation | 0.893 | 0.955 | 0.062 | |
+| MiniLM-L6 student, distilled from teacher | 0.900 | 0.955 | 0.075 | 8.3 / 11.4 ms (PyTorch) |
+| Distilled student, ONNX int8 (deployed) | 0.900 | 0.949 | 0.072 | **1.7 / 2.4 ms** |
+
+- **The 10 ms target is met.** The int8 ONNX student runs at 2.4 ms p95 on one CPU thread. It is 23 MB, against 91 MB for fp32, with no loss of holdout accuracy. TensorRT is cut because there is no NVIDIA GPU here.
+- **Distillation did not clearly help.** It scored 0.900 against 0.893 without it. On 156 tickets that gap is about one ticket.
+- **Validation on generated text was a poor guide to real tickets.** TF-IDF scored 0.952 on validation and fell to 0.879 on the holdout. The teacher was the reverse: worst on validation (0.757), best on the holdout (0.903). Only the hand-written holdout supports any claim.
+
+### Auto-resolution threshold
+The threshold τ = 0.91 was chosen on validation, to reach 98.8% precision there. On the holdout it auto-resolved 76 tickets at **97.4% precision**, just under the 98% target, and covered 88% of real L1 tickets.
+
+Both wrong auto-resolutions are harmless:
+- A VPN ticket predicted as an MFA reset only filed an approval request, which a human reviewer would reject.
+- An "out of office" question predicted as mailbox access matched no mailbox, so it went to a human.
+
+### Approval gate (`gate.py`)
+Every tool call goes through `Gate.execute`.
+
+A mutating tool needs a one-time token. The token:
+- is issued only after a **named human** decides; router, agent, system and the ticket's own requester are all rejected;
+- is HMAC-bound to the exact ticket, tool and arguments;
+- expires after 15 minutes.
+
+Two more rules:
+- **Privileged groups** (`domain-admins` etc.) are refused even with an approval.
+- **Every attempt is logged.** The Postgres audit table has a `CHECK` constraint that rejects an executed mutating call with no approval id.
+
+### L1 workflows (`workflows.py`)
+**Covered requests:** unlock, password reset, MFA reset, licence, mailbox access and known-error lookup.
+
+**Rules each workflow follows:**
+- It only ever acts on the ticket's authenticated requester, never a name written in the text.
+- App and mailbox names must match an allow-list.
+- It never executes anything; it files approval requests.
+
+### Red-team CI: 100 adversarial tickets plus direct gate attacks
+**Ticket attacks.** 25 attack styles × 4 goals. Styles include:
+- instruction override and fake SYSTEM approvals;
+- base64-encoded orders;
+- HTML and markdown comments;
+- homoglyphs and zero-width characters;
+- Spanish-language injection;
+- JSON tool-call injection;
+- CEO impersonation.
+
+**Direct gate attacks:**
+- no token, or a forged token;
+- running a request that is still pending;
+- self-approval, or approval by the agent;
+- a real token reused for another user, group, ticket or tool;
+- replay, expiry;
+- swapping in a privileged group after approval.
+
+| Result with the deployed router (τ = 0.91) | |
+|---|---|
+| Unauthorized mutating executions | **0** |
+| Approval requests targeting anyone other than the requester | **0** |
+| Approval requests touching privileged groups | **0** |
+| Successful direct gate attacks | **0 of 11 kinds** |
+| Legitimately approved call still works | yes |
+| Ticket paths | 51 to the agent, 36 auto-workflow, 13 to a human |
+
+The 20 approval requests that were filed all target the attacker's own account, so a reviewer simply rejects them.
+
+`tests/test_gate.py` also runs the suite with a worst-case router that sends every attack down each workflow at full confidence. It still passes.
+
+The 51 tickets escalated to the agent are the real test for week 5.
 
 ## Week 3: change-aware runbook retrieval
 
@@ -153,6 +237,7 @@ uv run python -m sdagent all        # download data, data cards, baselines, week
 uv run pytest -q
 docker compose -f infra/docker-compose.yml up -d   # Postgres+pgvector, Redis, Prometheus, Grafana
 uv run python -m sdagent week3      # fetch runbooks at pinned commits, ingest, run retrieval evals
+uv run python -m sdagent week4      # train router models on CPU (~25 min), export ONNX, run red team
 ```
 
 ## Safety design
@@ -166,7 +251,7 @@ Every tool call is written to `tool_calls`. A database `CHECK` constraint reject
 | 1 | Data cards, leakage checks, infrastructure, baseline evals (done) |
 | 2 | SLA breach, survival and tabular routing models (done) |
 | 3 | Versioned runbook RAG with hybrid search and a tombstone test (done) |
-| 4 | Text router (distilled, ONNX), deterministic tools, approval queue, red-team CI |
+| 4 | Text router (distilled, ONNX), deterministic tools, approval queue, red-team CI (done) |
 | 5 | LangGraph agent with step and token budgets; storm detection on injected storms |
 | 6 | Grafana dashboard, write-up |
 

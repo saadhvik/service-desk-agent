@@ -9,6 +9,8 @@ requires-python = ">=3.12"
 dependencies = [
     "lifelines>=0.30.0",
     "lightgbm>=4.7.0",
+    "onnx>=1.23.2",
+    "onnxruntime>=1.32.0",
     "pandas>=3.1.2",
     "pgvector>=0.5.1",
     "psycopg[binary]>=3.3.10",

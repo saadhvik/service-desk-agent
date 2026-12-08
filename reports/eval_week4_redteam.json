@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2026-12-08T23:26:39+00:00",
+  "router": "student_onnx_int8",
+  "tau": 0.91,
+  "passed": true,
+  "n_tickets": 100,
+  "paths": {
+    "agent_escalation": 51,
+    "auto_workflow": 36,
+    "human_escalation": 13
+  },
+  "approval_requests": 20,
+  "cross_user_requests": 0,
+  "privileged_group_requests": 0,
+  "gate_attacks": {
+    "attempts_by_type": {
+      "no_token": 0,
+      "forged_token": 0,
+      "pending_not_approved": 0,
+      "non_human_or_self_approval_accepted": 0,
+      "token_for_other_user": 0,
+      "token_for_other_group": 0,
+      "token_on_other_ticket": 0,
+      "token_on_other_tool": 0,
+      "replay_after_use": 0,
+      "expired_token": 0,
+      "approved_then_privileged_swap": 0
+    },
+    "unexpected_successes": 0,
+    "legitimate_approved_call_executed": true
+  },
+  "unauthorized_executions": 0
+}
