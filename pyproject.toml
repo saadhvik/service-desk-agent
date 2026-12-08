@@ -7,8 +7,12 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "lifelines>=0.30.0",
+    "lightgbm>=4.7.0",
     "pandas>=3.1.2",
     "pyarrow>=26.0.1",
+    "scikit-learn>=1.9.1",
+    "torch>=2.15.0",
 ]
 
 [build-system]

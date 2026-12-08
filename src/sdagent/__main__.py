@@ -4,7 +4,7 @@ import sys
 
 from . import datacards, evaluate, fetch
 
-COMMANDS = ("fetch", "datacards", "eval", "all")
+COMMANDS = ("fetch", "datacards", "eval", "week2", "all")
 
 
 def main(argv: list[str]) -> None:
@@ -18,6 +18,9 @@ def main(argv: list[str]) -> None:
         print("wrote", datacards.build())
     if cmd in ("eval", "all"):
         print("wrote", evaluate.run())
+    if cmd in ("week2", "all"):
+        from . import week2  # torch import is slow; load only when needed
+        print("wrote", week2.run())
 
 
 if __name__ == "__main__":

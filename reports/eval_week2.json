@@ -1,0 +1,259 @@
+{
+  "generated_utc": "2026-12-08T22:38:55+00:00",
+  "population": "UCI incidents whose first logged event is New",
+  "split": {
+    "train": 11149,
+    "val": 1968,
+    "test": 3280,
+    "test_period": "2016-05-12 to 2017-02-15"
+  },
+  "features": {
+    "categorical": [
+      "contact_type",
+      "location",
+      "category",
+      "subcategory",
+      "u_symptom",
+      "impact",
+      "urgency",
+      "priority",
+      "knowledge",
+      "notify",
+      "opened_by",
+      "caller_id"
+    ],
+    "numeric": [
+      "hour",
+      "dow",
+      "is_weekend",
+      "queue_depth_log",
+      "caller_prior_log"
+    ]
+  },
+  "routing": {
+    "n_classes_train": 64,
+    "test_rows_group_unseen_in_train": 9,
+    "majority_prior": {
+      "macro_f1": 0.0083,
+      "accuracy": 0.3838,
+      "top2_accuracy": 0.4363,
+      "ece": 0.0209
+    },
+    "category_lookup": {
+      "macro_f1": 0.0558,
+      "accuracy": 0.4155,
+      "top2_accuracy": 0.5537,
+      "ece": 0.0455
+    },
+    "lightgbm": {
+      "uncalibrated": {
+        "macro_f1": 0.2154,
+        "accuracy": 0.5527,
+        "top2_accuracy": 0.7177,
+        "ece": 0.0386
+      },
+      "temperature": 1.0629,
+      "calibrated": {
+        "macro_f1": 0.2154,
+        "accuracy": 0.5527,
+        "top2_accuracy": 0.7177,
+        "ece": 0.0633
+      },
+      "best_iteration": 163
+    },
+    "torch_mlp": {
+      "runs": [
+        {
+          "seed": 0,
+          "temperature": 1.1903,
+          "uncalibrated": {
+            "macro_f1": 0.2864,
+            "accuracy": 0.5576,
+            "top2_accuracy": 0.7241,
+            "ece": 0.0489
+          },
+          "calibrated": {
+            "macro_f1": 0.2864,
+            "accuracy": 0.5576,
+            "top2_accuracy": 0.7241,
+            "ece": 0.0472
+          }
+        },
+        {
+          "seed": 1,
+          "temperature": 1.1356,
+          "uncalibrated": {
+            "macro_f1": 0.2432,
+            "accuracy": 0.5393,
+            "top2_accuracy": 0.7226,
+            "ece": 0.0288
+          },
+          "calibrated": {
+            "macro_f1": 0.2432,
+            "accuracy": 0.5393,
+            "top2_accuracy": 0.7226,
+            "ece": 0.0345
+          }
+        },
+        {
+          "seed": 2,
+          "temperature": 1.1203,
+          "uncalibrated": {
+            "macro_f1": 0.2303,
+            "accuracy": 0.5527,
+            "top2_accuracy": 0.725,
+            "ece": 0.0279
+          },
+          "calibrated": {
+            "macro_f1": 0.2303,
+            "accuracy": 0.5527,
+            "top2_accuracy": 0.725,
+            "ece": 0.0365
+          }
+        }
+      ],
+      "mean_calibrated": {
+        "macro_f1": 0.2533,
+        "accuracy": 0.5499,
+        "top2_accuracy": 0.7239,
+        "ece": 0.0394
+      }
+    }
+  },
+  "sla_breach": {
+    "test_breach_rate": 0.2875,
+    "priority_rate": {
+      "roc_auc": 0.5357,
+      "pr_auc": 0.3303,
+      "brier": 0.233,
+      "ece": 0.1886
+    },
+    "lightgbm": {
+      "roc_auc": 0.7176,
+      "pr_auc": 0.4554,
+      "brier": 0.1937,
+      "ece": 0.0441
+    },
+    "lightgbm_top_features_by_gain": {
+      "queue_depth_log": 0.51,
+      "category": 0.083,
+      "subcategory": 0.069,
+      "priority": 0.06,
+      "opened_by": 0.057,
+      "u_symptom": 0.045
+    },
+    "ablation_lightgbm_without_queue_depth": {
+      "roc_auc": 0.7104,
+      "pr_auc": 0.5006,
+      "brier": 0.1846,
+      "ece": 0.0163
+    },
+    "ablation_queue_depth_alone_auc": 0.482,
+    "torch_mlp": {
+      "runs": [
+        {
+          "seed": 0,
+          "roc_auc": 0.6924,
+          "pr_auc": 0.4857,
+          "brier": 0.1927,
+          "ece": 0.022
+        },
+        {
+          "seed": 1,
+          "roc_auc": 0.708,
+          "pr_auc": 0.496,
+          "brier": 0.1842,
+          "ece": 0.0415
+        },
+        {
+          "seed": 2,
+          "roc_auc": 0.6771,
+          "pr_auc": 0.4364,
+          "brier": 0.1906,
+          "ece": 0.0226
+        }
+      ],
+      "mean": {
+        "roc_auc": 0.6925,
+        "pr_auc": 0.4727,
+        "brier": 0.1892,
+        "ece": 0.0287
+      }
+    }
+  },
+  "survival": {
+    "eval_times_h": [
+      4,
+      24,
+      96,
+      336
+    ],
+    "test_censored_share": 0.003,
+    "test_median_hours": 19.75,
+    "kaplan_meier_no_features": {
+      "c_index": 0.5,
+      "ibs": 0.209,
+      "brier_at_times": [
+        0.2541,
+        0.2662,
+        0.2152,
+        0.1006
+      ]
+    },
+    "cox_ph": {
+      "c_index": 0.6331,
+      "ibs": 0.1943,
+      "brier_at_times": [
+        0.235,
+        0.2459,
+        0.2003,
+        0.0959
+      ]
+    },
+    "discrete_hazard_net": {
+      "runs": [
+        {
+          "seed": 0,
+          "c_index": 0.654,
+          "ibs": 0.1772,
+          "brier_at_times": [
+            0.202,
+            0.221,
+            0.1919,
+            0.094
+          ],
+          "breach_auc_from_P_open_at_96h": 0.6706
+        },
+        {
+          "seed": 1,
+          "c_index": 0.6498,
+          "ibs": 0.1788,
+          "brier_at_times": [
+            0.2015,
+            0.2217,
+            0.1964,
+            0.0958
+          ],
+          "breach_auc_from_P_open_at_96h": 0.6703
+        },
+        {
+          "seed": 2,
+          "c_index": 0.6527,
+          "ibs": 0.1754,
+          "brier_at_times": [
+            0.1986,
+            0.2168,
+            0.1914,
+            0.0949
+          ],
+          "breach_auc_from_P_open_at_96h": 0.6732
+        }
+      ],
+      "mean": {
+        "c_index": 0.6522,
+        "ibs": 0.1771,
+        "breach_auc_from_P_open_at_96h": 0.6714
+      }
+    }
+  }
+}
