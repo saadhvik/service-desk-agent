@@ -1,0 +1,24 @@
+"""CLI: python -m sdagent {fetch,datacards,eval,all}"""
+
+import sys
+
+from . import datacards, evaluate, fetch
+
+COMMANDS = ("fetch", "datacards", "eval", "all")
+
+
+def main(argv: list[str]) -> None:
+    cmd = argv[0] if argv else "all"
+    if cmd not in COMMANDS:
+        sys.exit(f"unknown command: {cmd}; use one of {COMMANDS}")
+    if cmd in ("fetch", "all"):
+        fetch.fetch()
+        print("data ready in data/raw")
+    if cmd in ("datacards", "all"):
+        print("wrote", datacards.build())
+    if cmd in ("eval", "all"):
+        print("wrote", evaluate.run())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

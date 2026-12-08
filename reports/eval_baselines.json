@@ -1,0 +1,30 @@
+{
+  "generated_utc": "2026-12-08T22:29:53+00:00",
+  "split": "time-ordered by opened_at, last 20% as test",
+  "population": "UCI incidents whose first logged event is New",
+  "routing": {
+    "majority_prior": {
+      "macro_f1": 0.0083,
+      "accuracy": 0.3841,
+      "top2_accuracy": 0.4368,
+      "ece": 0.0237
+    },
+    "category_lookup": {
+      "macro_f1": 0.0627,
+      "accuracy": 0.4192,
+      "top2_accuracy": 0.5678,
+      "ece": 0.0442
+    },
+    "n_train": 12973,
+    "n_test": 3244,
+    "test_rows_with_group_unseen_in_train": 9
+  },
+  "bounce": {
+    "historical_bounce_rate": 0.4744,
+    "n_test": 3280
+  },
+  "sla": {
+    "sla_miss_rate_test": 0.2875,
+    "n_test": 3280
+  }
+}
