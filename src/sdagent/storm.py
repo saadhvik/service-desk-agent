@@ -109,40 +109,48 @@ def _psi(window_counts: np.ndarray, base_counts: np.ndarray, eps: float = 1e-3) 
     return float(np.sum((a - b) * np.log(a / b)))
 
 
-def signals(times: np.ndarray, emb: np.ndarray, intents: np.ndarray, n_intents: int, days: int,
-            window: int = 30, step: int = 5, min_cluster_size: int = 6) -> list[dict]:
-    """Per evaluation time: volume surprise, largest topic cluster, PSI and centroid drift.
+def signal_at(t: int, times: np.ndarray, emb: np.ndarray, intents: np.ndarray, n_intents: int,
+              window: int = 30, min_cluster_size: int = 6) -> dict | None:
+    """Signals for the window [t - window, t), using only tickets before t (usable online).
 
     Expected volume = mean count in the same hour-of-day on the previous 7 days of the
     same day type (weekday/weekend), scaled to the window.
     """
-    out = []
+    lo = t - window
+    idx = np.where((times >= lo) & (times < t))[0]
+    if len(idx) < min_cluster_size:
+        return None
     day_of = (times // 1440).astype(int)
     hod = ((times % 1440) // 60).astype(int)
+    d, h = int(lo // 1440), int((lo % 1440) // 60)
+    weekday = d % 7 < 5
+    ref_days = [x for x in range(d - 7, d) if (x % 7 < 5) == weekday]
+    ref = np.isin(day_of, ref_days) & (hod == h)
+    expected = max(ref.sum() / max(len(ref_days), 1), 0.25) * window / 60
+    p_vol = float(poisson.sf(len(idx) - 1, expected))
+    labels = HDBSCAN(min_cluster_size=min_cluster_size, metric="cosine", copy=True).fit_predict(emb[idx])
+    if (labels >= 0).any():
+        top = np.bincount(labels[labels >= 0]).argmax()
+        members = idx[labels == top]
+    else:
+        members = idx[:0]
+    base = np.where((times < lo) & (times >= lo - 7 * 1440))[0]
+    c_w, c_b = emb[idx].mean(0), emb[base].mean(0)
+    drift = 1 - float(c_w @ c_b / (np.linalg.norm(c_w) * np.linalg.norm(c_b)))
+    psi = _psi(np.bincount(intents[idx], minlength=n_intents), np.bincount(intents[base], minlength=n_intents))
+    return {"t": t, "lo": lo, "n": len(idx), "expected": expected, "p_volume": p_vol,
+            "cluster_size": len(members), "share": len(members) / len(idx), "members": members.tolist(),
+            "window": idx.tolist(), "psi": psi, "drift": drift}
+
+
+def signals(times: np.ndarray, emb: np.ndarray, intents: np.ndarray, n_intents: int, days: int,
+            window: int = 30, step: int = 5, min_cluster_size: int = 6) -> list[dict]:
+    """signal_at every `step` minutes from day 7 to the end of the stream."""
+    out = []
     for t in range(7 * 1440, days * 1440, step):
-        lo = t - window
-        idx = np.where((times >= lo) & (times < t))[0]
-        if len(idx) < min_cluster_size:
-            continue
-        d, h = int(lo // 1440), int((lo % 1440) // 60)
-        weekday = d % 7 < 5
-        ref_days = [x for x in range(d - 7, d) if (x % 7 < 5) == weekday]
-        ref = np.isin(day_of, ref_days) & (hod == h)
-        expected = max(ref.sum() / max(len(ref_days), 1), 0.25) * window / 60
-        p_vol = float(poisson.sf(len(idx) - 1, expected))
-        labels = HDBSCAN(min_cluster_size=min_cluster_size, metric="cosine", copy=True).fit_predict(emb[idx])
-        if (labels >= 0).any():
-            top = np.bincount(labels[labels >= 0]).argmax()
-            members = idx[labels == top]
-        else:
-            members = idx[:0]
-        base = np.where((times < lo) & (times >= lo - 7 * 1440))[0]
-        c_w, c_b = emb[idx].mean(0), emb[base].mean(0)
-        drift = 1 - float(c_w @ c_b / (np.linalg.norm(c_w) * np.linalg.norm(c_b)))
-        psi = _psi(np.bincount(intents[idx], minlength=n_intents), np.bincount(intents[base], minlength=n_intents))
-        out.append({"t": t, "lo": lo, "n": len(idx), "p_volume": p_vol, "cluster_size": len(members),
-                    "share": len(members) / len(idx), "members": members.tolist(), "window": idx.tolist(),
-                    "psi": psi, "drift": drift})
+        s = signal_at(t, times, emb, intents, n_intents, window, min_cluster_size)
+        if s is not None:
+            out.append(s)
     return out
 
 

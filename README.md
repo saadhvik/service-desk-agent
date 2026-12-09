@@ -6,7 +6,34 @@ An IT service desk system with four parts:
 - it detects incident storms;
 - it resolves routine tickets with tools, under human approval for anything that changes state.
 
-Status: **week 4 of 6**. Done so far: SLA-breach and survival models, tabular routing, versioned runbook retrieval, the text router, L1 tools, the approval gate and red-team CI. The LLM agent and storm detection come next.
+Status: **complete (6 weeks)**. The short version is in [docs/writeup.md](docs/writeup.md).
+
+## Week 6: dashboards and write-up
+
+**Write-up:** [docs/writeup.md](docs/writeup.md) covers the architecture, every headline result, the decisions that held up, the limitations, and what I would do next.
+
+### Grafana (provisioned; opens on http://127.0.0.1:3000)
+
+There are two dashboards. Both are generated from `src/sdagent/dashboards.py` and committed as JSON under `infra/grafana/dashboards/`, so they are reviewed like code. A test fails if the committed JSON is stale.
+
+- **Service desk: live** (Prometheus and the Postgres audit log). Fed by `python -m sdagent live`, which replays days 7-14 of a synthetic stream through the real components:
+  - the int8 router, the workflows and the approval service;
+  - the gate, writing to the Postgres audit table;
+  - the storm detector, with the thresholds chosen on dev streams.
+
+  Four things are simulated: the tickets (with injected storms and decoy surges), 3% red-team tickets, a forged-token attack per red-team ticket, and the human approver. Panels cover unauthorized executions from both Prometheus and the audit table, gate outcomes, the approval queue, tickets by path, router p50/p95 against the 10 ms budget, and storm volume surprise and drift against their thresholds.
+- **Service desk: evaluation** (Postgres schema `eval`, loaded by `python -m sdagent publish`).
+  - Headline held-out numbers, and a model comparison you can switch by task, metric and split.
+  - Red-team checks, agent tool calls, router-vs-model bounce rate, and the gold scenarios the agent got wrong.
+  - Storm rules compared on the test streams.
+
+Grafana reads Postgres through `grafana_ro`, a SELECT-only role. It can see the `eval` schema and the `tool_calls` audit table and nothing else.
+
+The LLM agent is not in the live loop. At 12-50 s per ticket on CPU it cannot keep up with a replay, so the tickets it would handle are counted as `agent_escalation`.
+
+### Power BI
+
+`python -m sdagent powerbi` writes the same tables as CSVs. [docs/powerbi.md](docs/powerbi.md) covers loading them, the relationship to set, the DAX measures and the page layout.
 
 ## Week 5: bounded agent and incident-storm detection
 
@@ -328,6 +355,9 @@ uv run python -m sdagent week4      # train router models on CPU (~25 min), expo
 ollama pull qwen3:4b-instruct
 uv run python -m sdagent week5      # storm experiment (~1 min) and agent evals (~45 min on CPU)
 uv run python -m sdagent powerbi    # CSVs for the Power BI report; see docs/powerbi.md
+uv run python -m sdagent publish    # load results into Postgres for the Grafana evaluation dashboard
+uv run python -m sdagent live 20    # replay tickets at 20 simulated minutes per second; metrics on :8000
+# Grafana: http://127.0.0.1:3000  (dashboards in the "Service desk" folder)
 ```
 
 ## Safety design
@@ -343,7 +373,7 @@ Every tool call is written to `tool_calls`. A database `CHECK` constraint reject
 | 3 | Versioned runbook RAG with hybrid search and a tombstone test (done) |
 | 4 | Text router (distilled, ONNX), deterministic tools, approval queue, red-team CI (done) |
 | 5 | LangGraph agent with step and token budgets; storm detection on injected storms (done) |
-| 6 | Grafana dashboard, write-up |
+| 6 | Grafana dashboards (live and evaluation), Power BI export, write-up (done) |
 
 ## Data licences
 
