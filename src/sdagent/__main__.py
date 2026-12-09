@@ -1,10 +1,10 @@
-"""CLI: python -m sdagent {fetch,datacards,eval,all}"""
+"""CLI: python -m sdagent {fetch,datacards,eval,week2,week3,week4,week5,all}"""
 
 import sys
 
 from . import datacards, evaluate, fetch
 
-COMMANDS = ("fetch", "datacards", "eval", "week2", "week3", "week4", "all")
+COMMANDS = ("fetch", "datacards", "eval", "week2", "week3", "week4", "week5", "all")
 
 
 def main(argv: list[str]) -> None:
@@ -28,6 +28,10 @@ def main(argv: list[str]) -> None:
         from . import week4, week4_router
         print("wrote", week4_router.run())
         print("wrote", week4.run())
+    if cmd == "week5":  # needs Postgres, Ollama with qwen3:4b-instruct and the week-4 router (~1 h on CPU)
+        from . import week5_agent, week5_storm
+        print("wrote", week5_storm.run())
+        print("wrote", week5_agent.run())
 
 
 if __name__ == "__main__":

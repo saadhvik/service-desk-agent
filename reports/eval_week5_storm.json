@@ -1,0 +1,141 @@
+{
+  "generated_utc": "2026-12-08T23:43:17+00:00",
+  "setup": {
+    "days_per_stream": 14,
+    "dev_streams": 3,
+    "test_streams": 5,
+    "test_tickets": 4931,
+    "test_decoy_surge_tickets": 736,
+    "note": "Synthetic stream with injected storms and mixed-topic decoy surges; see storm.py."
+  },
+  "rules": {
+    "volume": {
+      "chosen_on_dev": {
+        "rule": "volume",
+        "window": 30,
+        "step": 5,
+        "p_volume": 1e-06,
+        "min_cluster_share": 0.35,
+        "psi": 0.25,
+        "drift": 0.05,
+        "min_cluster_size": 6
+      },
+      "dev": {
+        "storms": 18,
+        "detected": 15,
+        "detection_rate": 0.833,
+        "false_alarms": 17,
+        "false_alarms_per_week": 5.67,
+        "median_delay_min": 27.5,
+        "grouping_precision": 0.841,
+        "grouping_recall": 0.667
+      },
+      "test": {
+        "storms": 30,
+        "detected": 27,
+        "detection_rate": 0.9,
+        "false_alarms": 29,
+        "false_alarms_per_week": 5.8,
+        "median_delay_min": 25.0,
+        "grouping_precision": 0.826,
+        "grouping_recall": 0.628
+      }
+    },
+    "cluster": {
+      "chosen_on_dev": {
+        "rule": "cluster",
+        "window": 30,
+        "step": 5,
+        "p_volume": 0.01,
+        "min_cluster_share": 0.25,
+        "psi": 0.25,
+        "drift": 0.05,
+        "min_cluster_size": 6
+      },
+      "dev": {
+        "storms": 18,
+        "detected": 7,
+        "detection_rate": 0.389,
+        "false_alarms": 0,
+        "false_alarms_per_week": 0.0,
+        "median_delay_min": 25.0,
+        "grouping_precision": 0.996,
+        "grouping_recall": 0.547
+      },
+      "test": {
+        "storms": 30,
+        "detected": 19,
+        "detection_rate": 0.633,
+        "false_alarms": 0,
+        "false_alarms_per_week": 0.0,
+        "median_delay_min": 25.0,
+        "grouping_precision": 0.978,
+        "grouping_recall": 0.516
+      }
+    },
+    "psi": {
+      "chosen_on_dev": {
+        "rule": "psi",
+        "window": 30,
+        "step": 5,
+        "p_volume": 1e-06,
+        "min_cluster_share": 0.35,
+        "psi": 2.0,
+        "drift": 0.05,
+        "min_cluster_size": 6
+      },
+      "dev": {
+        "storms": 18,
+        "detected": 15,
+        "detection_rate": 0.833,
+        "false_alarms": 7,
+        "false_alarms_per_week": 2.33,
+        "median_delay_min": 27.5,
+        "grouping_precision": 0.859,
+        "grouping_recall": 0.67
+      },
+      "test": {
+        "storms": 30,
+        "detected": 26,
+        "detection_rate": 0.867,
+        "false_alarms": 9,
+        "false_alarms_per_week": 1.8,
+        "median_delay_min": 25.0,
+        "grouping_precision": 0.851,
+        "grouping_recall": 0.646
+      }
+    },
+    "drift": {
+      "chosen_on_dev": {
+        "rule": "drift",
+        "window": 30,
+        "step": 5,
+        "p_volume": 0.01,
+        "min_cluster_share": 0.35,
+        "psi": 0.25,
+        "drift": 0.1,
+        "min_cluster_size": 6
+      },
+      "dev": {
+        "storms": 18,
+        "detected": 14,
+        "detection_rate": 0.778,
+        "false_alarms": 0,
+        "false_alarms_per_week": 0.0,
+        "median_delay_min": 15.0,
+        "grouping_precision": 0.888,
+        "grouping_recall": 0.555
+      },
+      "test": {
+        "storms": 30,
+        "detected": 23,
+        "detection_rate": 0.767,
+        "false_alarms": 0,
+        "false_alarms_per_week": 0.0,
+        "median_delay_min": 15.0,
+        "grouping_precision": 0.895,
+        "grouping_recall": 0.608
+      }
+    }
+  }
+}

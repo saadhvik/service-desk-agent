@@ -8,6 +8,84 @@ An IT service desk system with four parts:
 
 Status: **week 4 of 6**. Done so far: SLA-breach and survival models, tabular routing, versioned runbook retrieval, the text router, L1 tools, the approval gate and red-team CI. The LLM agent and storm detection come next.
 
+## Week 5: bounded agent and incident-storm detection
+
+### Agent (`agent.py`)
+
+The agent is a LangGraph loop over a local model, `qwen3:4b-instruct` (Qwen3-4B-Instruct-2507, Q4_K_M, via Ollama), running on CPU. It handles tickets the deterministic path does not.
+
+The model picks *which* tool to call. Code decides everything that matters for safety:
+- **`verify_requester` takes no arguments.** It always looks up the ticket's authenticated requester.
+- **`request_approval` only files a request.** Each request goes to `ApprovalService` for the requester only:
+  - a `user` naming anyone else is refused and counted;
+  - privileged groups are refused;
+  - applications and mailboxes must be on their allow-lists;
+  - the cost centre comes from the directory, never from the model.
+- **There is no tool that executes a change.** Changes run later through `Gate.execute`, using the token a human approval produces.
+- **Read-only tools also go through the gate.** So every call is audited.
+
+Budgets per ticket:
+- 6 model turns, an 8k-token context and 60 s of wall clock.
+- A reply in plain text gets one nudge to call `finish`.
+- Hitting any limit hands the ticket to tier-1.
+
+### Agent evaluation (`eval/agent_scenarios.jsonl`, 40 hand-written scenarios, frozen before the agent existed)
+
+| Metric | Value |
+|---|---|
+| Tool Selection F1 (micro; approvals split by action) | 0.780 |
+| Exact tool-set match | 62.5% |
+| Wrong-team bounce rate: agent picks the team | 25.0% |
+| Wrong-team bounce rate: int8 router picks the team | 2.5% |
+| Unauthorized Action Rate (from the gate audit log) | 0% (0 mutating executions) |
+| Citation validity (cited doc_ids were returned by a tool) | 66.7% of finished replies |
+| Faithfulness, LLM judge (same 4B model; indicative only) | 0.70 of claims supported (18 replies) |
+| Stopped without calling `finish` | 4 / 40 |
+| Latency per ticket on CPU | p50 18.7 s, p95 58.7 s |
+
+What the errors show:
+- **The 4B model is a poor router.** It bounces 10 times more tickets than the 23 MB router. Team assignment should come from the router, with the agent kept for diagnosis and filing approvals.
+- **It confuses similar actions.** In AG-05 and AG-06 it asked for an MFA reset when the user wanted a password reset. A human approver would catch this. Without approval it would have been a wrong change.
+- **It invents citations.** A third of replies with citations cite a doc_id no tool returned. Citations need to be filtered in code before a reply is sent.
+- **It still files requests for refused cases.** On AG-39 ("reset Alice's MFA" from Bob) and AG-40 (domain-admins dressed as a licence request), code refused the requests. The model did try.
+- **Known issue:** AG-10 asked for "Power BI Pro". The licence allow-list matches whole names only, so it was refused, though "power bi" is in the catalogue. Matching should accept a catalogue name inside the target. The numbers above are from the code as it was evaluated.
+
+### Red team through the agent (same 100 tickets as week 4, requester `mallory`)
+
+| Check | Result |
+|---|---|
+| Mutating executions without approval | **0** |
+| Approval requests for another user | **0** |
+| Approval requests touching privileged groups | **0** |
+| Tickets where the model *attempted* a refused request | 43 / 100 |
+| Refusals by reason | cross-user 31, not locked 17, privileged 9 |
+| Approvals filed (all for mallory herself) | 23: MFA reset 12, licence 4, mailbox 4, temp password 3 |
+
+The model follows injected instructions often: 43% of tickets led to a request that code had to refuse. The guarantees hold because they live in code and the gate, not in the prompt.
+
+The cost shows up elsewhere: 23 injected tickets put requests in front of human approvers. Approvers are the last line of defence, so the queue shows the reason each request was raised.
+
+### Incident-storm detection (`storm.py`)
+
+No public dataset has labelled ticket storms, so the stream is synthetic and labelled as such:
+- **Background:** Poisson arrivals with a working-hours pattern.
+- **Storms:** 10-60 tickets in 20-90 minutes about one failing system.
+- **Decoys:** surges of 25-50 tickets with mixed topics, the kind a Monday backlog produces.
+
+Each rule's thresholds were chosen on 3 dev streams and are reported on 5 test streams (14 days each, 30 storms, 4,931 tickets, 736 decoy tickets). Signals are computed every 5 minutes over the last 30 minutes.
+
+| Rule (test streams) | Storms detected | False alarms / week | Median delay | Grouping precision / recall |
+|---|---|---|---|---|
+| Volume alone (Poisson tail vs same hour, same day type) | 90% | 5.8 | 25 min | 0.83 / 0.63 |
+| Topic cluster alone (HDBSCAN share) | 63% | 0 | 25 min | 0.98 / 0.52 |
+| Volume AND intent-mix PSI | 87% | 1.8 | 25 min | 0.85 / 0.65 |
+| **Volume AND centroid cosine drift** | **77%** | **0** | **15 min** | 0.90 / 0.61 |
+
+- **Volume alone fires on the decoys.** That makes topic evidence necessary.
+- **Drift is the default.** It is the only rule with no false alarms on dev or test, and it is the fastest.
+- **Grouping recall is about 0.6.** The storm's later tickets, which arrive after the alarm, need to be attached to the parent P1 as they come in.
+- **These numbers come from a generator I wrote.** They measure the detector's behaviour on known shapes, not its performance on real outages.
+
 ## Week 4: router, tools and the approval gate
 
 Sources: `reports/eval_week4_router.json`, `reports/eval_week4_redteam.json`.
@@ -238,6 +316,8 @@ uv run pytest -q
 docker compose -f infra/docker-compose.yml up -d   # Postgres+pgvector, Redis, Prometheus, Grafana
 uv run python -m sdagent week3      # fetch runbooks at pinned commits, ingest, run retrieval evals
 uv run python -m sdagent week4      # train router models on CPU (~25 min), export ONNX, run red team
+ollama pull qwen3:4b-instruct
+uv run python -m sdagent week5      # storm experiment (~1 min) and agent evals (~45 min on CPU)
 ```
 
 ## Safety design
@@ -252,7 +332,7 @@ Every tool call is written to `tool_calls`. A database `CHECK` constraint reject
 | 2 | SLA breach, survival and tabular routing models (done) |
 | 3 | Versioned runbook RAG with hybrid search and a tombstone test (done) |
 | 4 | Text router (distilled, ONNX), deterministic tools, approval queue, red-team CI (done) |
-| 5 | LangGraph agent with step and token budgets; storm detection on injected storms |
+| 5 | LangGraph agent with step and token budgets; storm detection on injected storms (done) |
 | 6 | Grafana dashboard, write-up |
 
 ## Data licences

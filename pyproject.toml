@@ -1,12 +1,14 @@
 [project]
 name = "sdagent"
 version = "0.1.0"
-description = "Add your description here"
+description = "Service desk triage: routing, survival, runbook RAG, gated tools and a bounded agent"
 authors = [
-    { name = "Saadhvik Muddana", email = "saadhvik@gmail.com" }
+    { name = "saadhvik", email = "96673751+saadhvik@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.3.0",
     "lifelines>=0.30.0",
     "lightgbm>=4.7.0",
     "onnx>=1.23.2",
