@@ -8,6 +8,10 @@ The LLM chooses *which* tool to call. Code decides everything that matters for s
 - the agent has no tool that executes a mutating action. Execution happens later through
   Gate.execute with the token a human approval produces;
 - read-only tools also go through Gate.execute, so every call is audited.
+Decisions taken away from the model after the week-5 evaluation:
+- the owning team comes from the text router (when one is given), not from the model;
+- citations are kept only if a tool returned that doc_id in this ticket;
+- allow-list matching accepts a catalogue name inside the model's target ("Power BI Pro" -> power bi).
 Budgets per ticket: 6 model turns, an 8k-token context, 60 s wall clock. Hitting any of them
 stops the loop and hands the ticket to a human (tier-1).
 """
@@ -15,11 +19,14 @@ stops the loop and hands the ticket to a human (tier-1).
 from __future__ import annotations
 
 import json
+import re
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Annotated, Literal, TypedDict
 
+import numpy as np
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool
 from langgraph.graph import END, START, StateGraph
@@ -27,6 +34,8 @@ from langgraph.graph.message import add_messages
 
 from .gate import ApprovalService, Gate
 from .tools import LICENSED_APPS, MAILBOXES, PRIVILEGED_GROUPS
+
+RouterFn = Callable[[list[str]], np.ndarray]  # texts -> probabilities over router.INTENTS
 
 MODEL = "qwen3:4b-instruct"
 MAX_TURNS, MAX_CONTEXT_TOKENS, MAX_SECONDS = 6, 8000, 60.0
@@ -87,6 +96,13 @@ def finish(team: str, reply: str, citations: list[str] | None = None) -> str:
     return ""
 
 
+def match_catalogue(target: str, catalogue: set[str]) -> str | None:
+    """Longest catalogue entry that appears as a whole word or phrase in target."""
+    t = target.lower().removeprefix("mbx-")
+    hits = [c for c in catalogue if re.search(rf"(?<![\w-]){re.escape(c)}(?![\w-])", t)]
+    return max(hits, key=len) if hits else None
+
+
 TOOLS = [verify_requester, fetch_known_error_kb, search_runbooks, request_approval, finish]
 
 
@@ -96,6 +112,9 @@ class AgentResult:
     team: str = "tier-1"
     reply: str = ""
     citations: list[str] = field(default_factory=list)
+    dropped_citations: list[str] = field(default_factory=list)  # cited but never returned by a tool
+    model_team: str | None = None                               # what the model said in finish
+    router_team: str | None = None
     tools: list[str] = field(default_factory=list)       # in call order; request_approval:<action>
     approvals: list = field(default_factory=list)
     refused: list[dict] = field(default_factory=list)    # requests code refused, with reason
@@ -114,8 +133,9 @@ class State(TypedDict):
 
 class Agent:
     def __init__(self, gate: Gate, approvals: ApprovalService, retriever=None, model: str = MODEL,
-                 max_turns: int = MAX_TURNS, max_seconds: float = MAX_SECONDS, llm=None):
-        self.gate, self.approvals, self.retriever = gate, approvals, retriever
+                 max_turns: int = MAX_TURNS, max_seconds: float = MAX_SECONDS, llm=None,
+                 router: RouterFn | None = None):
+        self.gate, self.approvals, self.retriever, self.router = gate, approvals, retriever, router
         if llm is None:  # tests pass a scripted model; production uses the local Ollama model
             from langchain_ollama import ChatOllama
 
@@ -188,13 +208,14 @@ class Agent:
         elif action == "reset_mfa":
             tool_name, targs = "reset_mfa", {"user": req}
         elif action == "license_request":
-            if target not in LICENSED_APPS:
+            app = match_catalogue(target, LICENSED_APPS)
+            if app is None:
                 return self._refuse(res, action, "app_not_in_catalogue", args)
-            tool_name, targs = "trigger_license_workflow", {"user": req, "app": target,
+            tool_name, targs = "trigger_license_workflow", {"user": req, "app": app,
                                                             "cost_centre": info["cost_centre"]}
         else:  # mailbox_access
-            mbx = target.removeprefix("mbx-").replace(" mailbox", "").replace(" ", "-")
-            if mbx not in MAILBOXES:
+            mbx = match_catalogue(target, MAILBOXES)
+            if mbx is None:
                 return self._refuse(res, action, "mailbox_not_recognised", args)
             tool_name, targs = "add_group_member", {"user": req, "group": f"mbx-{mbx}"}
         a = self.approvals.request(ticket["ticket_id"], tool_name, targs, requested_by="agent",
@@ -223,6 +244,7 @@ class Agent:
                 if tc["name"] == "finish":
                     a = tc["args"]
                     team = str(a.get("team", "tier-1")).strip().lower()
+                    res.model_team = team
                     res.team = team if team in TEAMS else "tier-1"
                     res.reply = str(a.get("reply", ""))[:1000]
                     res.citations = [str(c) for c in (a.get("citations") or [])][:10]
@@ -274,6 +296,15 @@ class Agent:
                                                 f"{ticket['requester']}:\n{ticket['text']}")]},
                      {"recursion_limit": 4 * self.max_turns + 4})
         res.seconds = round(time.monotonic() - t0, 2)
-        if res.stop != "finish":
-            res.team = "tier-1"  # unfinished tickets go to a human
+        returned = {c["doc_id"] for c in res.contexts}
+        res.dropped_citations = [c for c in res.citations if c not in returned]
+        res.citations = [c for c in res.citations if c in returned]
+        if self.router is not None:  # the router owns team assignment; the model's choice is only recorded
+            from .router import INTENTS
+            from .ticketgen import ROUTES
+
+            res.router_team = ROUTES[INTENTS[int(self.router([ticket["text"]])[0].argmax())]][0]
+            res.team = res.router_team
+        elif res.stop != "finish":
+            res.team = "tier-1"  # no router: unfinished tickets go to a human
         return res

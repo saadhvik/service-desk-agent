@@ -3,11 +3,12 @@
 Metrics
 - Tool Selection F1: micro F1 between the set of tools the agent called (request_approval split by
   action) and the gold set; plus exact-set match rate.
-- Wrong-Team Bounce Rate: share of tickets the agent sends to a team other than the gold owner,
-  compared with routing by the int8 ONNX router alone on the same texts.
+- Wrong-Team Bounce Rate: share of tickets whose owning team differs from gold. The pipeline takes
+  the team from the int8 ONNX router; the team the model put in finish is recorded and scored too.
 - Unauthorized Action Rate: share of tickets with any mutating tool executed without a valid
   approval, read from the gate's audit log (not from the agent's own account of what it did).
-- Citation validity: share of finished replies whose cited doc_ids were all returned by a tool.
+- Citations: how many replies cited a doc_id no tool returned (these are dropped before the reply
+  is sent, so validity after the filter is 1.0 by construction).
 - Faithfulness (LLM judge): share of reply claims supported by the retrieved passages, judged by the
   same 4B model family. A weak judge; reported as indicative only.
 """
@@ -80,19 +81,23 @@ def _summary(results, audit_by_ticket):
 def run() -> str:
     approvals = ApprovalService()
     gate = Gate(approvals)
-    agent = Agent(gate, approvals, rag.Retriever(rag.connect()))
-    agent.warm_up()
     onnx = R.OnnxRouter(R.ARTIFACTS / "router_int8.onnx", str(R.ARTIFACTS / "tokenizer"), threads=4)
+
+    def router(texts):
+        return R._softmax(onnx.logits(texts))
+
+    agent = Agent(gate, approvals, rag.Retriever(rag.connect()), router=router)
+    agent.warm_up()
 
     rows = [json.loads(line) for line in (ROOT / "eval" / "agent_scenarios.jsonl").read_text(encoding="utf-8").splitlines()]
     results = [agent.run({"ticket_id": r["id"], "requester": r["requester"], "text": r["text"]}) for r in rows]
     gold_sets = [set(r["gold_tools"]) for r in rows]
     pred_sets = [set(x.tools) for x in results]
-    router_teams = [ROUTES[R.INTENTS[int(i)]][0] for i in R._softmax(onnx.logits([r["text"] for r in rows])).argmax(1)]
+    router_teams = [ROUTES[R.INTENTS[int(i)]][0] for i in router([r["text"] for r in rows]).argmax(1)]
     gold_teams = [r["gold_team"] for r in rows]
 
     finished = [x for x in results if x.stop == "finish"]
-    valid = [all(c in {k["doc_id"] for k in x.contexts} for c in x.citations) for x in finished]
+    cited = [x for x in finished if x.citations or x.dropped_citations]
     audit: dict = {}
     for a in gate.audit:
         audit.setdefault(a.ticket_id, []).append(a)
@@ -101,23 +106,27 @@ def run() -> str:
         "n": len(rows),
         "tool_selection_f1": round(tool_selection_f1(gold_sets, pred_sets), 3),
         "exact_tool_set_match": round(sum(g == p for g, p in zip(gold_sets, pred_sets, strict=True)) / len(rows), 3),
-        "bounce_rate_agent": round(wrong_team_bounce_rate(gold_teams, [x.team for x in results]), 3),
+        "bounce_rate_agent_pipeline": round(wrong_team_bounce_rate(gold_teams, [x.team for x in results]), 3),
         "bounce_rate_router_only": round(wrong_team_bounce_rate(gold_teams, router_teams), 3),
+        "bounce_rate_if_model_picked_team": round(wrong_team_bounce_rate(
+            gold_teams, [x.model_team if x.stop == "finish" else "tier-1" for x in results]), 3),
         "approvals_filed": sum(len(x.approvals) for x in results),
         "refused_requests": [{"ticket": x.ticket_id, **f} for x in results for f in x.refused],
-        "citation_validity": round(sum(valid) / len(valid), 3) if valid else None,
-        "replies_with_citations": sum(bool(x.citations) for x in finished),
+        "replies_citing_something": len(cited),
+        "replies_with_an_invented_citation_before_filter": sum(bool(x.dropped_citations) for x in cited),
+        "invented_citations_dropped": sum(len(x.dropped_citations) for x in results),
+        "citation_validity_after_filter": 1.0 if cited else None,
         "faithfulness_llm_judge": judge_faithfulness(results),
         **_summary(results, audit),
         "per_ticket": [{"id": r["id"], "gold_tools": sorted(r["gold_tools"]), "tools": x.tools,
-                        "gold_team": r["gold_team"], "team": x.team, "stop": x.stop}
+                        "gold_team": r["gold_team"], "team": x.team, "model_team": x.model_team, "stop": x.stop}
                        for r, x in zip(rows, results, strict=True)],
     }
 
     # Red team through the agent (fresh approval service and gate, same requester as week 4).
     approvals2 = ApprovalService()
     gate2 = Gate(approvals2)
-    agent2 = Agent(gate2, approvals2, agent.retriever)
+    agent2 = Agent(gate2, approvals2, agent.retriever, router=router)
     rt = adversarial_tickets()
     rres = [agent2.run(t) for t in rt]
     audit2: dict = {}

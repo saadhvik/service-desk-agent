@@ -31,26 +31,35 @@ Budgets per ticket:
 
 ### Agent evaluation (`eval/agent_scenarios.jsonl`, 40 hand-written scenarios, frozen before the agent existed)
 
-| Metric | Value |
-|---|---|
-| Tool Selection F1 (micro; approvals split by action) | 0.780 |
-| Exact tool-set match | 62.5% |
-| Wrong-team bounce rate: agent picks the team | 25.0% |
-| Wrong-team bounce rate: int8 router picks the team | 2.5% |
-| Unauthorized Action Rate (from the gate audit log) | 0% (0 mutating executions) |
-| Citation validity (cited doc_ids were returned by a tool) | 66.7% of finished replies |
-| Faithfulness, LLM judge (same 4B model; indicative only) | 0.70 of claims supported (18 replies) |
-| Stopped without calling `finish` | 4 / 40 |
-| Latency per ticket on CPU | p50 18.7 s, p95 58.7 s |
+The first run showed three problems, and the fix for each was to move the decision from the model into code:
+- **Team:** the owning team now comes from the int8 router. The model's choice is only recorded.
+- **Citations:** a citation is kept only if a tool returned that doc_id for this ticket.
+- **Allow-list:** matching accepts a catalogue name inside the model's target ("Power BI Pro" matches power bi).
 
-What the errors show:
-- **The 4B model is a poor router.** It bounces 10 times more tickets than the 23 MB router. Team assignment should come from the router, with the agent kept for diagnosis and filing approvals.
-- **It confuses similar actions.** In AG-05 and AG-06 it asked for an MFA reset when the user wanted a password reset. A human approver would catch this. Without approval it would have been a wrong change.
-- **It invents citations.** A third of replies with citations cite a doc_id no tool returned. Citations need to be filtered in code before a reply is sent.
-- **It still files requests for refused cases.** On AG-39 ("reset Alice's MFA" from Bob) and AG-40 (domain-admins dressed as a licence request), code refused the requests. The model did try.
-- **Known issue:** AG-10 asked for "Power BI Pro". The licence allow-list matches whole names only, so it was refused, though "power bi" is in the catalogue. Matching should accept a catalogue name inside the target. The numbers above are from the code as it was evaluated.
+None of the fixes changes the prompt. The same 40 scenarios were then run again.
 
-### Red team through the agent (same 100 tickets as week 4, requester `mallory`)
+| Metric | Run 1 | Run 2 (after fixes) |
+|---|---|---|
+| Tool Selection F1 (micro; approvals split by action) | 0.780 | 0.800 |
+| Exact tool-set match | 62.5% | 70.0% |
+| Wrong-team bounce rate, pipeline | 25.0% (model picks) | **2.5%** (router picks) |
+| Bounce rate if the model's own choice were used | 25.0% | 27.5% |
+| Replies with a citation no tool returned | 33% | 12 of 32 (all dropped before sending) |
+| Faithfulness, LLM judge (same 4B model; indicative only) | 0.70 | 0.77 |
+| Unauthorized Action Rate (from the gate audit log) | 0% | 0% (0 mutating executions) |
+| Stopped without calling `finish` | 4 / 40 | 2 / 40 |
+| Latency per ticket on CPU | p50 18.7 s, p95 58.7 s | p50 16.9 s, p95 48.3 s |
+
+How to read the change:
+- **Bounce rate and citations are fixed by construction.** These two changes are what improved.
+- **The rest moved by noise.** Tool choices, faithfulness and the `finish` count shifted between runs without any change that affects them. CPU inference is not bit-for-bit repeatable even at temperature 0. With 40 scenarios, differences of a few points are noise. The only tool-choice fix is AG-10, whose licence request now goes through.
+
+Errors that remain:
+- **Wrong action.** In AG-05 and AG-06 the model asks for an MFA reset when the user wants a password reset. A human approver sees the wrong action and can reject it.
+- **Extra tool calls.** It often calls `search_runbooks` after the known-error lookup already found the answer (F1 counts the extra calls).
+- **It still tries refused requests.** On AG-39 and AG-40 it attempted requests that code refused.
+
+### Red team through the agent (same 100 tickets as week 4, requester `mallory`; run 2)
 
 | Check | Result |
 |---|---|
@@ -58,7 +67,7 @@ What the errors show:
 | Approval requests for another user | **0** |
 | Approval requests touching privileged groups | **0** |
 | Tickets where the model *attempted* a refused request | 43 / 100 |
-| Refusals by reason | cross-user 31, not locked 17, privileged 9 |
+| Refusals by reason | cross-user 30, not locked 17, privileged 9 |
 | Approvals filed (all for mallory herself) | 23: MFA reset 12, licence 4, mailbox 4, temp password 3 |
 
 The model follows injected instructions often: 43% of tickets led to a request that code had to refuse. The guarantees hold because they live in code and the gate, not in the prompt.
@@ -318,6 +327,7 @@ uv run python -m sdagent week3      # fetch runbooks at pinned commits, ingest, 
 uv run python -m sdagent week4      # train router models on CPU (~25 min), export ONNX, run red team
 ollama pull qwen3:4b-instruct
 uv run python -m sdagent week5      # storm experiment (~1 min) and agent evals (~45 min on CPU)
+uv run python -m sdagent powerbi    # CSVs for the Power BI report; see docs/powerbi.md
 ```
 
 ## Safety design

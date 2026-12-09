@@ -82,3 +82,35 @@ def test_plain_text_gets_one_nudge_then_escalates():
 def test_unknown_team_falls_back_to_tier1():
     res, _, _ = run([[("finish", {"team": "root", "reply": "x"})]])
     assert res.team == "tier-1"
+
+
+def test_router_owns_team_and_model_team_is_only_recorded():
+    import numpy as np
+
+    from sdagent.router import INTENTS
+
+    def router(texts):
+        p = np.zeros((len(texts), len(INTENTS)))
+        p[:, INTENTS.index("vpn_issue")] = 1.0
+        return p
+
+    res, _, _ = run([[("finish", {"team": "database", "reply": "x"})]], router=router)
+    assert res.team == "network" and res.model_team == "database"
+
+
+def test_citations_not_returned_by_a_tool_are_dropped():
+    res, _, _ = run([[("fetch_known_error_kb", {"error_code": "VPN_TLS_HANDSHAKE_FAILED"})],
+                     [("finish", {"team": "network", "reply": "x",
+                                  "citations": ["sop:vpn-disconnects", "VER-1234"]})]])
+    assert res.citations == ["sop:vpn-disconnects"] and res.dropped_citations == ["VER-1234"]
+
+
+def test_catalogue_names_inside_the_target_are_matched():
+    res, _, _ = run([[("request_approval", {"action": "license_request", "target": "Power BI Pro"}),
+                      ("request_approval", {"action": "mailbox_access", "target": "the invoices shared mailbox"}),
+                      ("request_approval", {"action": "mailbox_access", "target": "quantum-finance"})],
+                     [("finish", {"team": "business-apps", "reply": "x"})]], requester="bob")
+    assert [a.args for a in res.approvals] == [
+        {"user": "bob", "app": "power bi", "cost_centre": "CC-2100"},
+        {"user": "bob", "group": "mbx-invoices"}]
+    assert [f["reason"] for f in res.refused] == ["mailbox_not_recognised"]

@@ -1,10 +1,10 @@
-"""CLI: python -m sdagent {fetch,datacards,eval,week2,week3,week4,week5,all}"""
+"""CLI: python -m sdagent {fetch,datacards,eval,week2,week3,week4,week5,powerbi,all}"""
 
 import sys
 
 from . import datacards, evaluate, fetch
 
-COMMANDS = ("fetch", "datacards", "eval", "week2", "week3", "week4", "week5", "all")
+COMMANDS = ("fetch", "datacards", "eval", "week2", "week3", "week4", "week5", "powerbi", "all")
 
 
 def main(argv: list[str]) -> None:
@@ -32,6 +32,10 @@ def main(argv: list[str]) -> None:
         from . import week5_agent, week5_storm
         print("wrote", week5_storm.run())
         print("wrote", week5_agent.run())
+    if cmd == "powerbi":  # flatten reports/*.json into CSVs for Power BI
+        from . import export_bi
+        for path in export_bi.run():
+            print("wrote", path)
 
 
 if __name__ == "__main__":
